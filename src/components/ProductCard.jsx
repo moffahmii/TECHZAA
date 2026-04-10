@@ -1,0 +1,50 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { Zap } from "lucide-react";
+
+export default function ProductCard({ product }) {
+    return (
+        <Link
+            to={`/product/${product.id}`}
+            className="group bg-white rounded-3xl p-4 border border-slate-100 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 block"
+        >
+            <div className="aspect-square bg-slate-50 rounded-2xl mb-4 overflow-hidden relative">
+
+                {/* Trending Badge */}
+                {product.isTrending && (
+                    <span className="absolute top-3 left-3 bg-blue-600 text-white text-xs px-3 py-1 rounded-full font-bold z-10">
+                        Trending
+                    </span>
+                )}
+
+                {/* Image */}
+                <img
+                    src={product.thumbnail}
+                    alt={product.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+
+                {/* Hover Overlay */}
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300"></div>
+
+                {/* Quick Action */}
+                <button className="absolute bottom-3 right-3 bg-white p-2 rounded-xl shadow-lg opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    <Zap size={18} className="text-blue-600" />
+                </button>
+            </div>
+
+            <p className="text-xs font-bold text-blue-600 uppercase tracking-widest text-left">
+                {product.brand}
+            </p>
+
+            <h4 className="font-bold text-slate-900 mb-1 text-left">
+                {product.title}
+            </h4>
+
+            <p className="text-lg font-black text-slate-900 text-left">
+                ${product.price}
+            </p>
+        </Link>
+    );
+}
