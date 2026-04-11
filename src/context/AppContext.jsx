@@ -1,121 +1,156 @@
-// src/context/AppContext.jsx
-import React, { createContext, useState, useEffect } from 'react';
-import { smartphones as initialPhones } from '../assets/smartphones';
-import { laptops as initialLaptops } from '../assets/laptops';
+import { createContext, useEffect, useState } from "react";
 
 export const AppContext = createContext();
 
-export const AppProvider = ({ children }) => {
-    // --- 1. States ---
-    const [user, setUser] = useState(JSON.parse(localStorage.getItem('loggedUser')) || null);
-    const [products, setProducts] = useState(JSON.parse(localStorage.getItem('products')) || [...initialPhones, ...initialLaptops]);
-    const [cartItems, setCartItems] = useState(JSON.parse(localStorage.getItem('cart')) || []);
-    const [registeredUsers, setRegisteredUsers] = useState(JSON.parse(localStorage.getItem('techza_users')) || []);
+export function AppProvider({ children }) {
+    const [user, setUser] = useState(null);
+    const [cartItems, setCartItems] = useState([]);
+    const [orders, setOrders] = useState([]);
+    const [products, setProducts] = useState([]);
 
-    // الحالة الجديدة للأوردرات (الطلبات)
-    const [orders, setOrders] = useState(JSON.parse(localStorage.getItem('techza_orders')) || []);
-
-    // --- 2. Side Effects ---
+    // =====================
+    // 1. التحميل الأولي للبيانات
+    // =====================
     useEffect(() => {
-        localStorage.setItem('products', JSON.stringify(products));
-    }, [products]);
+        const savedUser = JSON.parse(localStorage.getItem("user"));
+        const savedCart = JSON.parse(localStorage.getItem("cart")) || [];
+        const savedOrders = JSON.parse(localStorage.getItem("orders")) || [];
+        const savedProducts = JSON.parse(localStorage.getItem("products")) || [];
 
-    useEffect(() => {
-        localStorage.setItem('techza_users', JSON.stringify(registeredUsers));
-    }, [registeredUsers]);
+        if (savedUser) setUser(savedUser);
+        setCartItems(savedCart);
+        setOrders(savedOrders);
+        setProducts(savedProducts);
+    }, []);
 
-    useEffect(() => {
-        localStorage.setItem('techza_orders', JSON.stringify(orders));
-    }, [orders]);
-
-    useEffect(() => {
-        localStorage.setItem('cart', JSON.stringify(cartItems));
-    }, [cartItems]);
-
-    // --- 3. Auth Functions ---
-    const register = (newUser) => {
-        if (newUser.email === "admin@techza.com" || registeredUsers.find(u => u.email === newUser.email)) {
-            return { success: false, message: "Email already registered!" };
+    // =====================
+    // 2. نظام المصادقة (Auth)
+    // =====================
+    const login = (email, password) => {
+        // حساب الأدمن الثابت
+        if (email === "admin@shop.com" && password === "admin123") {
+            const adminUser = {
+                name: "Administrator",
+                email: "admin@shop.com",
+                role: "admin",
+            };
+            saveUserSession(adminUser);
+            return { success: true, user: adminUser };
         }
-        const userWithRole = { ...newUser, role: 'client', id: Date.now() };
-        setRegisteredUsers([...registeredUsers, userWithRole]);
-        return { success: true };
+
+        // البحث في المستخدمين العاديين
+        const users = JSON.parse(localStorage.getItem("users")) || [];
+        const found = users.find(u => u.email === email && u.password === password);
+
+        if (!found) return { success: false, message: "Invalid credentials" };
+
+        const sessionUser = {
+            name: found.name,
+            email: found.email,
+            role: found.role || "user",
+        };
+
+        saveUserSession(sessionUser);
+        return { success: true, user: sessionUser };
     };
 
-    const login = (email, password) => {
-        if (email === "admin@techza.com" && password === "admin123") {
-            const admin = { email, role: 'owner', name: 'Mohamed Admin' };
-            setUser(admin);
-            localStorage.setItem('loggedUser', JSON.stringify(admin));
-            return { success: true, role: 'owner' };
-        }
-        const foundUser = registeredUsers.find(u => u.email === email && u.password === password);
-        if (foundUser) {
-            setUser(foundUser);
-            localStorage.setItem('loggedUser', JSON.stringify(foundUser));
-            return { success: true, role: 'client' };
-        }
-        return { success: false, message: "Invalid credentials" };
+    const saveUserSession = (userData) => {
+        localStorage.setItem("user", JSON.stringify(userData));
+        setUser(userData);
     };
 
     const logout = () => {
+        localStorage.removeItem("user");
         setUser(null);
-        localStorage.removeItem('loggedUser');
     };
 
-    // --- 4. CRUD Functions ---
-    const addProduct = (newProd) => setProducts([...products, { ...newProd, id: Date.now() }]);
-    const deleteProduct = (id) => setProducts(products.filter(p => p.id !== id));
-    const updateProduct = (updatedP) => setProducts(products.map(p => p.id === updatedP.id ? updatedP : p));
-
-    // --- 5. Order Management (New) ---
-    const completeOrder = () => {
-        if (cartItems.length === 0) return { success: false };
-
-        const newOrder = {
-            id: `ORD-${Date.now()}`,
-            userName: user?.name || "Guest",
-            items: cartItems,
-            total: cartItems.reduce((acc, item) => acc + (item.price * item.qty), 0),
-            date: new Date().toLocaleDateString(),
-            timestamp: Date.now()
-        };
-
-        setOrders([newOrder, ...orders]); // إضافة الأوردر الجديد في الأول
-        setCartItems([]); // تصفير السلة
-        return { success: true };
+    // =====================
+    // 3. منطق السلة (Cart)
+    // =====================
+    const syncCart = (updatedCart) => {
+        setCartItems(updatedCart);
+        localStorage.setItem("cart", JSON.stringify(updatedCart));
     };
 
-    // --- 6. Analytics Logic (Calculated on the fly) ---
+    const addToCart = (product) => {
+        const existing = cartItems.find(item => item.id === product.id);
+        let updated;
+        if (existing) {
+            updated = cartItems.map(item =>
+                item.id === product.id ? { ...item, qty: item.qty + 1 } : item
+            );
+        } else {
+            updated = [...cartItems, { ...product, qty: 1 }];
+        }
+        syncCart(updated);
+    };
+
+    const removeFromCart = (id) => {
+        syncCart(cartItems.filter(item => item.id !== id));
+    };
+
+    const updateQty = (id, qty) => {
+        syncCart(cartItems.map(item =>
+            item.id === id ? { ...item, qty: Math.max(1, qty) } : item
+        ));
+    };
+
+    const clearCart = () => {
+        setCartItems([]);
+        localStorage.removeItem("cart");
+    };
+
+    // =====================
+    // 4. إدارة المنتجات والأوامر (Dashboard)
+    // =====================
+    const addProduct = (newP) => {
+        const productWithId = { ...newP, id: Date.now() };
+        const updated = [productWithId, ...products];
+        setProducts(updated);
+        localStorage.setItem("products", JSON.stringify(updated));
+    };
+
+    const deleteProduct = (id) => {
+        const updated = products.filter(p => p.id !== id);
+        setProducts(updated);
+        localStorage.setItem("products", JSON.stringify(updated));
+    };
+
     const getAnalytics = () => {
-        const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0);
+        const totalRevenue = orders.reduce((sum, order) => sum + (order.total || 0), 0);
+        const totalOrders = orders.length;
 
-        // حساب المنتج الأكثر مبيعاً
-        const salesCount = {};
+        // حساب الأكثر مبيعاً
+        const salesMap = {};
         orders.forEach(order => {
-            order.items.forEach(item => {
-                salesCount[item.title] = (salesCount[item.title] || 0) + item.qty;
+            order.items?.forEach(item => {
+                salesMap[item.title] = (salesMap[item.title] || 0) + item.qty;
             });
         });
 
-        const bestSeller = Object.entries(salesCount).sort((a, b) => b[1] - a[1])[0] || ["N/A", 0];
+        let bestSellerName = "N/A";
+        let bestSellerQty = 0;
 
-        return {
-            totalRevenue,
-            totalOrders: orders.length,
-            bestSellerName: bestSeller[0],
-            bestSellerQty: bestSeller[1]
-        };
+        Object.entries(salesMap).forEach(([name, qty]) => {
+            if (qty > bestSellerQty) {
+                bestSellerQty = qty;
+                bestSellerName = name;
+            }
+        });
+
+        return { totalRevenue, totalOrders, bestSellerName, bestSellerQty };
     };
 
     return (
-        <AppContext.Provider value={{
-            user, login, logout, register,
-            products, addProduct, deleteProduct, updateProduct,
-            cartItems, setCartItems, // أضفنا setCartItems عشان نتحكم في السلة
-            orders, completeOrder, getAnalytics
-        }}>
+        <AppContext.Provider
+            value={{
+                user, login, logout,
+                cartItems, addToCart, removeFromCart, updateQty, clearCart,
+                products, addProduct, deleteProduct,
+                orders, getAnalytics
+            }}
+        >
             {children}
         </AppContext.Provider>
     );
-};
+}

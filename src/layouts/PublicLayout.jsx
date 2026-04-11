@@ -8,13 +8,10 @@ export default function PublicLayout() {
     return (
         <>
             <NavBar />
-
-            {/* عرض محتوى الصفحات */}
             <main>
                 <Outlet />
             </main>
 
-            {/* الـ ChatBot هيظهر هنا فوق كل حاجة في الصفحة */}
             <ChatBot />
 
             <Footer />

@@ -8,7 +8,7 @@ export default function OwnerDashboard() {
 
     // استدعاء التحليلات من الـ Context
     const stats = getAnalytics();
-    if (user?.role !== 'owner') return (
+    if (user?.role !== 'admin') return (
         <div className="min-h-screen flex items-center justify-center bg-slate-50">
             <div className="text-center p-10 bg-white rounded-3xl shadow-xl">
                 <h2 className="text-2xl font-black text-red-500">Access Denied</h2>

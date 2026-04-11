@@ -9,7 +9,7 @@ export const smartphones = [
         rating: 4.9,
         stock: 15,
         description: "Experience the power of Titanium and the A17 Pro chip.",
-        thumbnail: "https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-pro-max-natural-titanium-gallery1-202309?wid=800&hei=800&fmt=jpeg&qlt=90",
+        thumbnail: "https://dummyjson.com/image/i/products/2/1.jpg",
         specs: { storage: "256GB", ram: "8GB", screenSize: "6.7 inch" }
     },
     {
@@ -22,7 +22,7 @@ export const smartphones = [
         rating: 4.9,
         stock: 12,
         description: "The ultimate AI phone with 200MP camera and S-Pen.",
-        thumbnail: "https://images.samsung.com/is/image/samsung/p6pim/levant/2401/gallery/levant-galaxy-s24-ultra.png",
+        thumbnail: "https://dummyjson.com/image/i/products/3/1.jpg",
         specs: { storage: "512GB", ram: "12GB", screenSize: "6.8 inch" }
     },
     {
@@ -34,8 +34,8 @@ export const smartphones = [
         discountPercentage: 15,
         rating: 4.7,
         stock: 20,
-        description: "The most helpful Google phone ever with pro-level cameras.",
-        thumbnail: "https://store.google.com/product/images/pixel_8_pro.png",
+        description: "The most helpful Google phone ever.",
+        thumbnail: "https://dummyjson.com/image/i/products/4/1.jpg",
         specs: { storage: "128GB", ram: "12GB", screenSize: "6.7 inch" }
     },
     {
@@ -48,7 +48,7 @@ export const smartphones = [
         rating: 4.6,
         stock: 25,
         description: "Fast and smooth with Snapdragon 8 Gen 3.",
-        thumbnail: "https://image01.oneplus.net/ebp/202401/12.png",
+        thumbnail: "https://dummyjson.com/image/i/products/5/1.jpg",
         specs: { storage: "256GB", ram: "16GB", screenSize: "6.82 inch" }
     },
     {
@@ -61,7 +61,7 @@ export const smartphones = [
         rating: 4.8,
         stock: 10,
         description: "Professional photography with Leica optics.",
-        thumbnail: "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-14-ultra.png",
+        thumbnail: "https://dummyjson.com/image/i/products/1/1.jpg",
         specs: { storage: "512GB", ram: "16GB", screenSize: "6.73 inch" }
     },
     {
@@ -73,8 +73,8 @@ export const smartphones = [
         discountPercentage: 10,
         rating: 4.5,
         stock: 30,
-        description: "Unique Glyph interface and transparent design.",
-        thumbnail: "https://nothing.tech/cdn/shop/files/phone-2-white.png",
+        description: "Unique transparent design.",
+        thumbnail: "https://dummyjson.com/image/i/products/2/2.jpg",
         specs: { storage: "256GB", ram: "12GB", screenSize: "6.7 inch" }
     },
     {
@@ -86,8 +86,8 @@ export const smartphones = [
         discountPercentage: 5,
         rating: 4.3,
         stock: 8,
-        description: "Unrivaled photo and video quality for creators.",
-        thumbnail: "https://www.sony.com/image/xperia-1-v.png",
+        description: "Professional video and photo features.",
+        thumbnail: "https://dummyjson.com/image/i/products/3/2.jpg",
         specs: { storage: "256GB", ram: "12GB", screenSize: "6.5 inch" }
     },
     {
@@ -99,8 +99,8 @@ export const smartphones = [
         discountPercentage: 7,
         rating: 4.8,
         stock: 15,
-        description: "The ultimate gaming machine for your pocket.",
-        thumbnail: "https://dlcdnwebimgs.asus.com/gain/rog-phone-8.png",
+        description: "Ultimate gaming phone.",
+        thumbnail: "https://dummyjson.com/image/i/products/4/2.jpg",
         specs: { storage: "512GB", ram: "16GB", screenSize: "6.78 inch" }
     },
     {
@@ -112,8 +112,8 @@ export const smartphones = [
         discountPercentage: 12,
         rating: 4.5,
         stock: 14,
-        description: "Ultra Lighting XMAGE Camera system.",
-        thumbnail: "https://consumer.huawei.com/content/dam/huawei-cbg-site/common/mkt/pdp/phones/p60-pro.png",
+        description: "Ultra lighting camera system.",
+        thumbnail: "https://dummyjson.com/image/i/products/5/2.jpg",
         specs: { storage: "256GB", ram: "8GB", screenSize: "6.67 inch" }
     },
     {
@@ -125,8 +125,8 @@ export const smartphones = [
         discountPercentage: 15,
         rating: 4.1,
         stock: 50,
-        description: "240W fast charging and bold design.",
-        thumbnail: "https://image01.realme.net/general/gt5.png",
+        description: "Fast charging beast.",
+        thumbnail: "https://dummyjson.com/image/i/products/1/2.jpg",
         specs: { storage: "256GB", ram: "12GB", screenSize: "6.74 inch" }
     },
     {
@@ -138,8 +138,8 @@ export const smartphones = [
         discountPercentage: 10,
         rating: 4.4,
         stock: 22,
-        description: "World's slimmest 50MP OIS camera phone.",
-        thumbnail: "https://motorola.com/edge-50.png",
+        description: "Slim design with powerful camera.",
+        thumbnail: "https://dummyjson.com/image/i/products/2/3.jpg",
         specs: { storage: "256GB", ram: "12GB", screenSize: "6.7 inch" }
     },
     {
@@ -151,8 +151,8 @@ export const smartphones = [
         discountPercentage: 8,
         rating: 4.6,
         stock: 11,
-        description: "Mastery in mobile portrait photography.",
-        thumbnail: "https://oppo.com/find-x7-pro.png",
+        description: "Master portrait photography.",
+        thumbnail: "https://dummyjson.com/image/i/products/3/3.jpg",
         specs: { storage: "512GB", ram: "16GB", screenSize: "6.82 inch" }
     },
     {
@@ -164,8 +164,8 @@ export const smartphones = [
         discountPercentage: 20,
         rating: 4.5,
         stock: 45,
-        description: "Hyper-power evolved at great value.",
-        thumbnail: "https://i02.appmifile.com/mi-com-product/fly-birds/poco-f6-pro.png",
+        description: "Best performance for value.",
+        thumbnail: "https://dummyjson.com/image/i/products/4/3.jpg",
         specs: { storage: "256GB", ram: "12GB", screenSize: "6.67 inch" }
     },
     {
@@ -177,8 +177,8 @@ export const smartphones = [
         discountPercentage: 5,
         rating: 4.7,
         stock: 18,
-        description: "Falcon Camera System with AI capabilities.",
-        thumbnail: "https://honor.com/global/magic6-pro.png",
+        description: "AI-powered camera system.",
+        thumbnail: "https://dummyjson.com/image/i/products/5/3.jpg",
         specs: { storage: "512GB", ram: "16GB", screenSize: "6.8 inch" }
     },
     {
@@ -190,8 +190,8 @@ export const smartphones = [
         discountPercentage: 10,
         rating: 4.6,
         stock: 13,
-        description: "Zeiss APO Telephoto camera expert.",
-        thumbnail: "https://vivo.com/x100-pro.png",
+        description: "Zeiss camera excellence.",
+        thumbnail: "https://dummyjson.com/image/i/products/1/3.jpg",
         specs: { storage: "512GB", ram: "16GB", screenSize: "6.78 inch" }
     },
     {
@@ -203,8 +203,8 @@ export const smartphones = [
         discountPercentage: 15,
         rating: 4.5,
         stock: 25,
-        description: "Foldable style that fits your pocket.",
-        thumbnail: "https://images.samsung.com/is/image/samsung/p6pim/levant/flip5.png",
+        description: "Compact foldable design.",
+        thumbnail: "https://dummyjson.com/image/i/products/3/4.jpg",
         specs: { storage: "256GB", ram: "8GB", screenSize: "6.7 inch" }
     },
     {
@@ -216,8 +216,8 @@ export const smartphones = [
         discountPercentage: 20,
         rating: 4.4,
         stock: 5,
-        description: "Powerful performance in a compact size.",
-        thumbnail: "https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-13-mini-blue-gallery1-202109?wid=800&hei=800&fmt=jpeg&qlt=90",
+        description: "Compact and powerful.",
+        thumbnail: "https://dummyjson.com/image/i/products/2/4.jpg",
         specs: { storage: "128GB", ram: "4GB", screenSize: "5.4 inch" }
     },
     {
@@ -229,8 +229,8 @@ export const smartphones = [
         discountPercentage: 10,
         rating: 4.3,
         stock: 80,
-        description: "Curved display and 200MP camera value king.",
-        thumbnail: "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-note-13-pro-plus.png",
+        description: "Value king smartphone.",
+        thumbnail: "https://dummyjson.com/image/i/products/1/4.jpg",
         specs: { storage: "256GB", ram: "12GB", screenSize: "6.67 inch" }
     },
     {
@@ -242,8 +242,8 @@ export const smartphones = [
         discountPercentage: 5,
         rating: 4.4,
         stock: 12,
-        description: "Under-display camera for true full screen.",
-        thumbnail: "https://nubia.com/z60-ultra.png",
+        description: "Full-screen experience.",
+        thumbnail: "https://dummyjson.com/image/i/products/4/4.jpg",
         specs: { storage: "256GB", ram: "12GB", screenSize: "6.8 inch" }
     },
     {
@@ -255,8 +255,8 @@ export const smartphones = [
         discountPercentage: 10,
         rating: 4.8,
         stock: 7,
-        description: "The ultimate productivity foldable screen.",
-        thumbnail: "https://images.samsung.com/is/image/samsung/p6pim/levant/fold5.png",
+        description: "Foldable productivity beast.",
+        thumbnail: "https://dummyjson.com/image/i/products/3/3.jpg",
         specs: { storage: "512GB", ram: "12GB", screenSize: "7.6 inch" }
     }
 ];

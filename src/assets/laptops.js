@@ -1,82 +1,254 @@
+import mac16 from '../assets/MacBook-Pro-16-inch-M4-Pro-Chip-with-14-core-CPU-20-core-GPU-24GB-Unified-Memory-512GB-SSD-Storage-_6635_1.webp'
 export const laptops = [
+
     {
-        id: 21,
+        id: 1,
         title: "MacBook Pro 16 M3 Max",
         brand: "Apple",
-        category: "laptop",
         price: 3499,
-        discountPercentage: 5,
-        rating: 5.0,
+        rating: 5,
         stock: 5,
-        description: "The world's best pro laptop for high-demand workflows.",
-        thumbnail: "https://images.unsplash.com/photo-1517336712461-4818789824b3?auto=format&fit=crop&q=80&w=800",
-        specs: { storage: "1TB SSD", ram: "36GB", processor: "Apple M3 Max" }
+        thumbnail: mac16,
+        specs: { storage: "1TB SSD", ram: "36GB", processor: "M3 Max" }
     },
     {
-        id: 22,
+        id: 2,
+        title: "MacBook Air 15 M2",
+        brand: "Apple",
+        price: 1299,
+        rating: 4.8,
+        stock: 20,
+        thumbnail: "https://dummyjson.com/image/i/products/6/2.png",
+        specs: { storage: "256GB SSD", ram: "8GB", processor: "M2" }
+    },
+    {
+        id: 3,
         title: "Dell XPS 15 9530",
         brand: "Dell",
-        category: "laptop",
         price: 2199,
-        discountPercentage: 10,
         rating: 4.8,
         stock: 12,
-        description: "InfinityEdge display and high-performance specs.",
-        thumbnail: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=800",
-        specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i9-13th" }
+        thumbnail: "https://dummyjson.com/image/i/products/8/1.jpg",
+        specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i9" }
     },
     {
-        id: 23,
-        title: "Asus ROG Zephyrus G14",
-        brand: "Asus",
-        category: "laptop",
-        price: 1599,
-        discountPercentage: 15,
+        id: 4,
+        title: "Dell Alienware m18",
+        brand: "Dell",
+        price: 2999,
         rating: 4.9,
-        stock: 8,
-        description: "Compact size, legendary gaming performance.",
-        thumbnail: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&q=80&w=800",
-        specs: { storage: "1TB SSD", ram: "16GB", processor: "Ryzen 9" }
+        stock: 4,
+        thumbnail: "https://dummyjson.com/image/i/products/8/2.jpg",
+        specs: { storage: "2TB SSD", ram: "64GB", processor: "Intel i9" }
     },
     {
-        id: 24,
+        id: 5,
         title: "HP Spectre x360",
         brand: "HP",
-        category: "laptop",
         price: 1399,
-        discountPercentage: 12,
         rating: 4.7,
         stock: 15,
-        description: "Versatile 2-in-1 with stunning OLED display.",
-        thumbnail: "https://images.unsplash.com/photo-1544006659-f0b21f04cb1d?auto=format&fit=crop&q=80&w=800",
+        thumbnail: "https://dummyjson.com/image/i/products/10/1.jpg",
         specs: { storage: "512GB SSD", ram: "16GB", processor: "Intel i7" }
     },
     {
-        id: 25,
+        id: 6,
+        title: "HP Victus 16",
+        brand: "HP",
+        price: 899,
+        rating: 4.2,
+        stock: 30,
+        thumbnail: "https://dummyjson.com/image/i/products/10/2.jpg",
+        specs: { storage: "512GB SSD", ram: "16GB", processor: "Intel i5" }
+    },
+    {
+        id: 7,
         title: "Lenovo ThinkPad X1 Carbon",
         brand: "Lenovo",
-        category: "laptop",
         price: 1699,
-        discountPercentage: 8,
         rating: 4.8,
         stock: 10,
-        description: "The industry standard for business mobility.",
-        thumbnail: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80&w=800",
-        specs: { storage: "512GB SSD", ram: "16GB", processor: "Intel i7-vPro" }
+        thumbnail: "https://dummyjson.com/image/i/products/11/1.jpg",
+        specs: { storage: "512GB SSD", ram: "16GB", processor: "Intel i7" }
     },
-    { id: 26, title: "Surface Laptop 5", brand: "Microsoft", category: "laptop", price: 999, discountPercentage: 10, rating: 4.5, stock: 20, description: "Sleek and minimalist design for productivity.", thumbnail: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=800", specs: { storage: "256GB SSD", ram: "8GB", processor: "Intel i5" } },
-    { id: 27, title: "Razer Blade 15", brand: "Razer", category: "laptop", price: 2499, discountPercentage: 5, rating: 4.7, stock: 6, description: "Precision-crafted for pro gaming performance.", thumbnail: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&q=80&w=800", specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i9" } },
-    { id: 28, title: "Acer Swift Edge", brand: "Acer", category: "laptop", price: 1100, discountPercentage: 20, rating: 4.3, stock: 30, description: "World's lightest 16-inch OLED laptop.", thumbnail: "https://images.unsplash.com/photo-1511385348-a52b4a160dc2?auto=format&fit=crop&q=80&w=800", specs: { storage: "512GB SSD", ram: "16GB", processor: "Ryzen 7" } },
-    { id: 29, title: "LG Gram 17", brand: "LG", category: "laptop", price: 1499, discountPercentage: 15, rating: 4.6, stock: 12, description: "Massive screen, incredibly lightweight body.", thumbnail: "https://images.unsplash.com/photo-1592434134753-a70baf7979d7?auto=format&fit=crop&q=80&w=800", specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" } },
-    { id: 30, title: "Alienware m18", brand: "Dell", category: "laptop", price: 2999, discountPercentage: 8, rating: 4.9, stock: 4, description: "The most powerful Alienware ever made.", thumbnail: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&q=80&w=800", specs: { storage: "2TB SSD", ram: "64GB", processor: "Intel i9" } },
-    { id: 31, title: "MacBook Air 15 M2", brand: "Apple", category: "laptop", price: 1299, discountPercentage: 10, rating: 4.8, stock: 40, description: "Big screen, impossibly thin design.", thumbnail: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&q=80&w=800", specs: { storage: "256GB SSD", ram: "8GB", processor: "Apple M2" } },
-    { id: 32, title: "MSI Stealth 16", brand: "MSI", category: "laptop", price: 1999, discountPercentage: 12, rating: 4.6, stock: 9, description: "Studio-ready performance for creators.", thumbnail: "https://images.unsplash.com/photo-1629131726692-1accd0c53ce0?auto=format&fit=crop&q=80&w=800", specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i7" } },
-    { id: 33, title: "Gigabyte Aero 14", brand: "Gigabyte", category: "laptop", price: 1450, discountPercentage: 15, rating: 4.4, stock: 11, description: "OLED precision for mobile creators.", thumbnail: "https://images.unsplash.com/photo-1544731612-de7f96afe55f?auto=format&fit=crop&q=80&w=800", specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" } },
-    { id: 34, title: "Samsung Galaxy Book 3", brand: "Samsung", category: "laptop", price: 2199, discountPercentage: 10, rating: 4.7, stock: 7, description: "Seamless Galaxy ecosystem integration.", thumbnail: "https://images.unsplash.com/photo-1585241936269-ce993333d073?auto=format&fit=crop&q=80&w=800", specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i9" } },
-    { id: 35, title: "Huawei MateBook X Pro", brand: "Huawei", category: "laptop", price: 1599, discountPercentage: 5, rating: 4.7, stock: 8, description: "Skin-soothing metallic body and 3.1K display.", thumbnail: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&q=80&w=800", specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" } },
-    { id: 36, title: "Zenbook Duo 2024", brand: "Asus", category: "laptop", price: 1699, discountPercentage: 5, rating: 4.9, stock: 10, description: "Dual 14-inch OLED screens for multi-tasking.", thumbnail: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&q=80&w=800", specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel Ultra 7" } },
-    { id: 37, title: "Predator Helios 18", brand: "Acer", category: "laptop", price: 2299, discountPercentage: 10, rating: 4.8, stock: 14, description: "Dominate the game with 18-inch Mini LED.", thumbnail: "https://images.unsplash.com/photo-1602080858428-57174f9431cf?auto=format&fit=crop&q=80&w=800", specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i9" } },
-    { id: 38, title: "Framework Laptop 16", brand: "Framework", category: "laptop", price: 1399, discountPercentage: 0, rating: 5.0, stock: 20, description: "Fully modular and upgradeable pro laptop.", thumbnail: "https://images.unsplash.com/photo-1618424181497-157f25b6ddd5?auto=format&fit=crop&q=80&w=800", specs: { storage: "512GB SSD", ram: "16GB", processor: "Ryzen 7" } },
-    { id: 39, title: "HP Victus 16", brand: "HP", category: "laptop", price: 899, discountPercentage: 15, rating: 4.2, stock: 35, description: "Ready to play with RTX 40 series graphics.", thumbnail: "https://images.unsplash.com/photo-1580522154071-c6ca47a859ad?auto=format&fit=crop&q=80&w=800", specs: { storage: "512GB SSD", ram: "16GB", processor: "Intel i5" } },
-    { id: 40, title: "ASUS Vivobook Pro", brand: "Asus", category: "laptop", price: 1099, discountPercentage: 12, rating: 4.5, stock: 25, description: "Ignite your creativity with OLED brilliance.", thumbnail: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=800", specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" } }
+    {
+        id: 8,
+        title: "Lenovo Legion 5 Pro",
+        brand: "Lenovo",
+        price: 1499,
+        rating: 4.7,
+        stock: 14,
+        thumbnail: "https://dummyjson.com/image/i/products/11/2.jpg",
+        specs: { storage: "1TB SSD", ram: "32GB", processor: "Ryzen 7" }
+    },
+    {
+        id: 9,
+        title: "Asus ROG Zephyrus G14",
+        brand: "Asus",
+        price: 1599,
+        rating: 4.9,
+        stock: 8,
+        thumbnail: "https://dummyjson.com/image/i/products/9/1.jpg",
+        specs: { storage: "1TB SSD", ram: "16GB", processor: "Ryzen 9" }
+    },
+    {
+        id: 10,
+        title: "Asus Zenbook Duo",
+        brand: "Asus",
+        price: 1699,
+        rating: 4.9,
+        stock: 10,
+        thumbnail: "https://dummyjson.com/image/i/products/9/2.jpg",
+        specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel Ultra 7" }
+    },
+    {
+        id: 11,
+        title: "Acer Predator Helios 18",
+        brand: "Acer",
+        price: 2299,
+        rating: 4.8,
+        stock: 12,
+        thumbnail: "https://dummyjson.com/image/i/products/12/1.jpg",
+        specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i9" }
+    },
+    {
+        id: 12,
+        title: "Acer Swift Edge",
+        brand: "Acer",
+        price: 1100,
+        rating: 4.3,
+        stock: 25,
+        thumbnail: "https://dummyjson.com/image/i/products/12/2.jpg",
+        specs: { storage: "512GB SSD", ram: "16GB", processor: "Ryzen 7" }
+    },
+    {
+        id: 13,
+        title: "MSI Stealth 16",
+        brand: "MSI",
+        price: 1999,
+        rating: 4.6,
+        stock: 9,
+        thumbnail: "https://dummyjson.com/image/i/products/13/1.jpg",
+        specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i7" }
+    },
+    {
+        id: 14,
+        title: "MSI Raider GE78",
+        brand: "MSI",
+        price: 2599,
+        rating: 4.7,
+        stock: 7,
+        thumbnail: "https://dummyjson.com/image/i/products/13/2.jpg",
+        specs: { storage: "2TB SSD", ram: "32GB", processor: "Intel i9" }
+    },
+    {
+        id: 15,
+        title: "Razer Blade 15",
+        brand: "Razer",
+        price: 2499,
+        rating: 4.7,
+        stock: 6,
+        thumbnail: "https://dummyjson.com/image/i/products/14/1.jpg",
+        specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i9" }
+    },
+    {
+        id: 16,
+        title: "Microsoft Surface Laptop 5",
+        brand: "Microsoft",
+        price: 999,
+        rating: 4.5,
+        stock: 18,
+        thumbnail: "https://dummyjson.com/image/i/products/15/1.jpg",
+        specs: { storage: "256GB SSD", ram: "8GB", processor: "Intel i5" }
+    },
+    {
+        id: 17,
+        title: "LG Gram 17",
+        brand: "LG",
+        price: 1499,
+        rating: 4.6,
+        stock: 10,
+        thumbnail: "https://dummyjson.com/image/i/products/16/1.jpg",
+        specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" }
+    },
+    {
+        id: 18,
+        title: "Samsung Galaxy Book 3",
+        brand: "Samsung",
+        price: 2199,
+        rating: 4.7,
+        stock: 7,
+        thumbnail: "https://dummyjson.com/image/i/products/17/1.jpg",
+        specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i9" }
+    },
+    {
+        id: 19,
+        title: "Huawei MateBook X Pro",
+        brand: "Huawei",
+        price: 1599,
+        rating: 4.7,
+        stock: 8,
+        thumbnail: "https://dummyjson.com/image/i/products/18/1.jpg",
+        specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" }
+    },
+    {
+        id: 20,
+        title: "Framework Laptop 16",
+        brand: "Framework",
+        price: 1399,
+        rating: 5,
+        stock: 15,
+        thumbnail: "https://dummyjson.com/image/i/products/19/1.jpg",
+        specs: { storage: "512GB SSD", ram: "16GB", processor: "Ryzen 7" }
+    },
+    {
+        id: 21,
+        title: "Gigabyte Aero 14",
+        brand: "Gigabyte",
+        price: 1450,
+        rating: 4.4,
+        stock: 11,
+        thumbnail: "https://dummyjson.com/image/i/products/20/1.jpg",
+        specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" }
+    },
+    {
+        id: 22,
+        title: "Asus Vivobook Pro",
+        brand: "Asus",
+        price: 1099,
+        rating: 4.5,
+        stock: 20,
+        thumbnail: "https://dummyjson.com/image/i/products/9/3.jpg",
+        specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" }
+    },
+    {
+        id: 23,
+        title: "HP Envy 16",
+        brand: "HP",
+        price: 1299,
+        rating: 4.6,
+        stock: 13,
+        thumbnail: "https://dummyjson.com/image/i/products/10/3.jpg",
+        specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" }
+    },
+    {
+        id: 24,
+        title: "Dell Inspiron 14",
+        brand: "Dell",
+        price: 899,
+        rating: 4.3,
+        stock: 22,
+        thumbnail: "https://dummyjson.com/image/i/products/8/3.jpg",
+        specs: { storage: "512GB SSD", ram: "16GB", processor: "Intel i5" }
+    },
+    {
+        id: 25,
+        title: "Lenovo IdeaPad Slim 5",
+        brand: "Lenovo",
+        price: 799,
+        rating: 4.2,
+        stock: 30,
+        thumbnail: "https://dummyjson.com/image/i/products/11/3.jpg",
+        specs: { storage: "512GB SSD", ram: "16GB", processor: "Ryzen 5" }
+    }
 ];
