@@ -30,7 +30,7 @@ export default function Login() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-50 px-6">
+        <div className="min-h-screen flex items-center justify-center bg-[#01012c] px-6">
 
             <div className="bg-white p-10 rounded-[3rem] shadow-2xl w-full max-w-md">
 

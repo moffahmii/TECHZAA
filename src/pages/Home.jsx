@@ -33,10 +33,10 @@ export default function Home() {
     };
 
     return (
-        <div className="bg-slate-50 min-h-screen font-sans relative overflow-hidden">
+        <div className="bg-[#01012c] min-h-screen font-sans relative overflow-hidden">
 
             {/* Glow */}
-            <div className="absolute top-[-150px] right-[-150px] w-[400px] h-[400px] bg-blue-500/20 blur-[120px] rounded-full"></div>
+            <div className="absolute top-[-150px] right-[-150px] w-[400px] h-[400px]  blur-[120px] rounded-full"></div>
 
             {/* ================= HERO ================= */}
             <section className="relative px-6 py-20 md:py-28 max-w-7xl mx-auto">
@@ -48,9 +48,10 @@ export default function Home() {
                             <Zap size={16} /> New Season, New Tech
                         </div>
 
-                        <h1 className="text-5xl md:text-7xl font-black text-slate-900 leading-[1.1] mb-6">
-                            The Next Gen of{" "}
-                            <span className="bg-gradient-to-r from-blue-600 to-cyan-400 bg-clip-text text-transparent">
+                        <h1 className="text-5xl md:text-7xl font-black text-white leading-[1.1] mb-6">
+                            <span className="bg-gradient-to-r from-blue-300 to-blue-700 bg-clip-text text-transparent">
+                                The Next Gen of{" "}
+                            </span>                            <span className="bg-gradient-to-r from-blue-600 to-cyan-400 text-white bg-clip-text text-transparent">
                                 Innovation
                             </span>{" "}
                             is Here.
@@ -63,7 +64,7 @@ export default function Home() {
                         <div className="flex flex-wrap gap-4">
                             <a
                                 href="#categories"
-                                className="bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold hover:scale-[1.03] active:scale-95 transition-all"
+                                className="bg-[#8706A1] text-white px-8 py-4 rounded-2xl font-bold hover:scale-[1.03] active:scale-95 transition-all"
                             >
                                 Explore Categories
                             </a>
@@ -78,55 +79,40 @@ export default function Home() {
                     </div>
 
                     {/* RIGHT IMAGES */}
-                    <div className="grid grid-cols-2 gap-4">
-
-                        <div className="bg-blue-600 rounded-[2rem] aspect-square flex items-center justify-center p-6 shadow-xl">
-                            <img
-                                src={smartphones[0]?.thumbnail}
-                                onError={handleImgError}
-                                alt="phone"
-                                loading="lazy"
-                                className="object-contain max-h-full rotate-12 drop-shadow-xl"
-                            />
-                        </div>
-
-                        <div className="bg-slate-200 rounded-[2rem] aspect-[4/5] overflow-hidden">
-                            <img
-                                src={laptops[0]?.thumbnail}
-                                onError={handleImgError}
-                                alt="laptop"
-                                loading="lazy"
-                                className="w-full h-full object-cover hover:scale-110 transition"
-                            />
-                        </div>
-
-                        <div className="bg-emerald-400/20 rounded-[2rem] p-6 flex flex-col justify-end">
-                            <span className="text-3xl font-bold text-emerald-700">
-                                Up to 20% OFF
+                    <div className="relative py-8">
+                        {/* النص الخلفي الشفاف */}
+                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
+                            <span className="text-[6rem] md:text-[10rem] font-black text-slate-300 opacity-20 tracking-widest">
+                                TECHZO
                             </span>
-                            <p className="text-emerald-900 font-medium">
-                                On selected devices
-                            </p>
                         </div>
+                        <div className="grid grid-cols-2 gap-4 relative z-10">
+                            <div className="bg-[#8706A1] rounded-[2rem] p-6 flex flex-col justify-end">
+                                <span className="text-3xl font-bold text-white">
+                                    Up to
+                                    <span className="bg-gradient-to-r from-blue-300 to-blue-700 bg-clip-text text-transparent font-bold">
+                                        {" "}20% OFF
+                                    </span>
+                                </span>
+                                <p className="text-white font-medium">On selected devices</p>
+                            </div>
 
-                        <div className="bg-slate-900 rounded-[2rem] flex items-center justify-center">
-                            <div className="text-white text-center">
-                                <p className="text-4xl font-bold">
-                                    {smartphones.length + laptops.length}+
-                                </p>
-                                <p className="text-xs text-slate-400 uppercase">
-                                    Products
-                                </p>
+                            <div className="bg-slate-900 rounded-[2rem] p-6 flex items-center justify-center">
+                                <div className="text-white text-center">
+                                    <p className="text-4xl font-bold">
+                                        {smartphones.length + laptops.length}+
+                                    </p>
+                                    <p className="text-xs text-slate-400 uppercase mt-1">Products</p>
+                                </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </section>
 
             {/* ================= AI FINDER ================= */}
             <section className="px-6 py-14 max-w-7xl mx-auto">
-                <div className="bg-gradient-to-br from-blue-700 to-blue-900 rounded-[3rem] p-10 md:p-16 flex flex-col lg:flex-row gap-10">
+                <div className="bg-[#8706A1] rounded-[3rem] p-10 md:p-16 flex flex-col lg:flex-row gap-10">
 
                     <div className="flex-1 text-white">
                         <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full text-xs font-black mb-6">
@@ -158,31 +144,46 @@ export default function Home() {
             </section>
 
             {/* ================= CATEGORIES ================= */}
-            <section id="categories" className="py-20 bg-white">
+            <section id="categories" className="py-20 bg-[#01012c]">
                 <div className="max-w-7xl mx-auto px-6 text-center mb-16">
-                    <h2 className="text-3xl font-bold">Categories</h2>
+                    <h2 className="text-3xl text-white font-bold">Categories</h2>
                 </div>
 
+                {/* 1. تعريف التدرج اللوني - يتم إخفاؤه لكي لا يأخذ مساحة */}
+                <svg width="0" height="0" className="absolute">
+                    <linearGradient id="icon-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#080866" />
+                        <stop offset="100%" stopColor="#8f00a5" />
+                    </linearGradient>
+                </svg>
+
+                {/* 2. الأيقونات والكروت */}
                 <div className="grid md:grid-cols-2 gap-8 max-w-7xl mx-auto px-6">
-
-                    <Link to="/laptops" className="bg-slate-900 text-white p-12 rounded-3xl">
-                        <h3 className="text-3xl font-bold mb-3">Laptops</h3>
-                        <Laptop size={80} />
+                    <Link
+                        to="/laptops"
+                        className="bg-white p-12 rounded-3xl flex flex-col items-center justify-center shadow-sm"
+                    >
+                        <h3 className="text-3xl text-[#8706A1] font-bold mb-3">Laptops</h3>
+                        {/* استخدام التدرج عن طريق خاصية stroke */}
+                        <Laptop size={80} stroke="url(#icon-gradient)" />
                     </Link>
 
-                    <Link to="/smartphones" className="bg-blue-600 text-white p-12 rounded-3xl">
-                        <h3 className="text-3xl font-bold mb-3">Phones</h3>
-                        <Smartphone size={80} />
+                    <Link
+                        to="/smartphones"
+                        className="bg-white p-12 rounded-3xl flex flex-col items-center justify-center shadow-sm"
+                    >
+                        <h3 className="text-3xl text-[#8706A1] font-bold mb-3">Phones</h3>
+                        <Smartphone size={80} stroke="url(#icon-gradient)" />
                     </Link>
-
                 </div>
+
             </section>
 
             {/* ================= TRENDING ================= */}
             <section className="py-24 max-w-7xl mx-auto px-6">
 
                 <div className="flex justify-between mb-12">
-                    <h2 className="text-3xl font-bold">Trending</h2>
+                    <h2 className="text-3xl text-white font-bold">Trending</h2>
                     <Link to="/shop" className="text-blue-600 font-bold">
                         View All <ArrowRight size={18} />
                     </Link>

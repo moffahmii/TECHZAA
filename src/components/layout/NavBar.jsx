@@ -29,12 +29,12 @@ export default function Navbar() {
     };
 
     return (
-        <nav className="sticky top-0 z-50 w-full bg-white/70 backdrop-blur-lg border-b border-slate-100">
+        <nav className="sticky top-0 z-50 w-full backdrop-blur-lg bg-linear-to-r from-[#080866ff] to-[#8f00a5]">
             <div className="max-w-7xl mx-auto px-4">
                 <div className="flex h-20 items-center justify-between">
 
                     {/* LOGO */}
-                    <Link to="/" className="text-2xl font-black">
+                    <Link to="/" className="text-2xl text-white font-bold">
                         Tech<span className="text-blue-600">za</span>
                     </Link>
 
@@ -49,7 +49,7 @@ export default function Navbar() {
                     </form>
 
                     {/* ACTIONS */}
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-4 text-white">
 
                         {/* Compare */}
                         <Link to="/compare">

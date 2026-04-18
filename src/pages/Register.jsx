@@ -38,7 +38,7 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-6 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-[#01012c] px-6 py-12">
 
       <div className="bg-white p-10 rounded-[3rem] shadow-2xl w-full max-w-md">
 
@@ -68,7 +68,7 @@ export default function Register() {
           />
 
           <button className="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold hover:bg-blue-600 transition-all">
-            Create Account <ArrowRight />
+            Create Account 
           </button>
 
         </form>

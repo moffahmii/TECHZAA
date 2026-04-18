@@ -36,7 +36,7 @@ export default function ProductFinder() {
 
     return (
         <div className="max-w-4xl mx-auto p-6 min-h-[500px] flex flex-col justify-center">
-            <div className="bg-white rounded-[3rem] shadow-2xl border border-slate-100 p-8 md:p-12 relative overflow-hidden">
+            <div className="bg-green-80 rounded-[3rem] shadow-2xl border border-slate-100 p-8 md:p-12 relative overflow-hidden">
 
                 {/* Step 1: Category */}
                 {step === 1 && (
