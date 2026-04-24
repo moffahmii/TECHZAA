@@ -15,6 +15,7 @@ export default function Smartphones() {
     const [maxPrice, setMaxPrice] = useState(2000);
     const [toast, setToast] = useState({ show: false, message: '' });
 
+    // استخراج البراندات ديناميكياً
     const brands = ['All', ...new Set(smartphones.map(p => p.brand))];
 
     const showPopup = (msg) => {
@@ -50,11 +51,13 @@ export default function Smartphones() {
     });
 
     return (
-        <div className="min-h-screen bg-slate-50 pb-20 font-sans animate-in fade-in duration-700">
+        <div className="min-h-screen bg-slate-50 pb-20 font-sans relative">
+
+            {/* Toast Notification (Static & Fast) */}
             {toast.show && (
-                <div className="fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] animate-bounce">
-                    <div className="bg-slate-900 text-white px-8 py-4 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/10 backdrop-blur-md">
-                        <Zap size={18} className="text-yellow-400 fill-yellow-400" />
+                <div className="fixed bottom-10 left-1/2 -translate-x-1/2 z-[100]">
+                    <div className="bg-slate-900 text-white px-8 py-4 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-800">
+                        <Zap size={18} className="text-blue-400 fill-blue-400" />
                         <span className="font-bold text-sm">{toast.message}</span>
                     </div>
                 </div>
@@ -66,42 +69,116 @@ export default function Smartphones() {
                     <span>Home</span> <ChevronRight size={10} /> <span className="text-blue-600">Smartphones</span>
                 </div>
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <h1 className="text-5xl md:text-6xl font-black text-slate-900 tracking-tighter">Smart <span className="text-blue-600">Phones.</span></h1>
-                    <div className="bg-blue-600/10 text-blue-600 px-6 py-3 rounded-2xl border border-blue-600/20 flex items-center gap-3 font-bold"><Smartphone size={20} /> {filteredPhones.length} Models</div>
+                    <h1 className="text-5xl md:text-6xl font-black text-slate-900 tracking-tighter">
+                        Smart <span className="text-blue-600">Phones.</span>
+                    </h1>
+                    <div className="bg-blue-600/10 text-blue-600 px-6 py-3 rounded-2xl border border-blue-600/20 flex items-center gap-3 font-bold">
+                        <Smartphone size={20} /> {filteredPhones.length} Models
+                    </div>
                 </div>
             </div>
 
             <div className="max-w-7xl mx-auto px-6 py-12 flex flex-col lg:flex-row gap-10">
-                <aside className="w-full lg:w-72 space-y-6">
-                    <div className="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100 text-left">
+
+                {/* ================= SIDEBAR FILTERS ================= */}
+                <aside className="w-full lg:w-72 flex flex-col gap-6 text-left shrink-0">
+
+                    {/* Search Filter */}
+                    <div className="bg-white p-6 rounded-[2rem] border border-slate-200">
                         <p className="text-[10px] font-black text-slate-400 uppercase mb-3 tracking-widest">Search</p>
                         <div className="relative">
-                            <Search className="absolute left-4 top-3.5 text-slate-400" size={18} />
-                            <input type="text" value={search} className="w-full bg-slate-50 border-none rounded-2xl py-3.5 pl-12 pr-4 text-sm outline-none focus:ring-2 focus:ring-blue-500" onChange={(e) => setSearch(e.target.value)} />
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+                            <input
+                                type="text"
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                placeholder="Find your phone..."
+                                className="w-full bg-slate-50 border border-slate-200 pl-11 pr-4 py-3 rounded-xl text-sm outline-none focus:border-blue-600 focus:bg-white transition-colors"
+                            />
                         </div>
+                    </div>
+
+                    {/* Brand Filter */}
+                    <div className="bg-white p-6 rounded-[2rem] border border-slate-200">
+                        <p className="text-[10px] font-black text-slate-400 uppercase mb-4 tracking-widest">Brand</p>
+                        <div className="flex flex-col gap-3">
+                            {brands.map(brand => (
+                                <label key={brand} className="flex items-center gap-3 cursor-pointer group">
+                                    <input
+                                        type="radio"
+                                        name="brand"
+                                        value={brand}
+                                        checked={selectedBrand === brand}
+                                        onChange={(e) => setSelectedBrand(e.target.value)}
+                                        className="w-4 h-4 accent-blue-600 cursor-pointer"
+                                    />
+                                    <span className="text-sm font-medium text-slate-600 group-hover:text-slate-900 transition-colors">
+                                        {brand}
+                                    </span>
+                                </label>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Price Filter */}
+                    <div className="bg-white p-6 rounded-[2rem] border border-slate-200">
+                        <p className="text-[10px] font-black text-slate-400 uppercase mb-3 tracking-widest">
+                            Max Price: <span className="text-blue-600">${maxPrice}</span>
+                        </p>
+                        <input
+                            type="range"
+                            min="100"
+                            max="2000"
+                            value={maxPrice}
+                            className="w-full accent-blue-600 cursor-pointer"
+                            onChange={(e) => setMaxPrice(e.target.value)}
+                        />
                     </div>
                 </aside>
 
-                <div className="flex-1 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-                    {filteredPhones.map((phone) => (
-                        <div key={phone.id} className="group bg-white rounded-[2.5rem] border border-slate-100 p-3 hover:shadow-2xl transition-all flex flex-col">
-                            <Link to={`/product/${phone.id}`} className="relative aspect-[3/4] overflow-hidden bg-slate-50 rounded-[2rem] flex items-center justify-center p-6">
-                                <img src={phone.thumbnail} className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700" alt={phone.title} />
-                            </Link>
-                            <div className="p-6 flex-1 text-left">
-                                <span className="text-[10px] font-black text-blue-600 bg-blue-50 px-3 py-1 rounded-full uppercase mb-3 inline-block">{phone.brand}</span>
-                                <h3 className="text-xl font-bold text-slate-900 mb-2">{phone.title}</h3>
-                                <div className="flex items-center gap-1 text-yellow-500 font-bold text-xs mb-6"><Star size={12} fill="currentColor" /> {phone.rating}</div>
-                                <div className="mt-auto flex items-center justify-between">
-                                    <span className="text-2xl font-black text-slate-900">${phone.price}</span>
-                                    <div className="flex gap-2">
-                                        <button onClick={() => addToCompare(phone)} className="p-4 rounded-2xl bg-slate-50 text-slate-400 hover:bg-blue-600 hover:text-white transition-all shadow-sm active:scale-90"><GitCompare size={20} /></button>
-                                        <button onClick={() => handleAddToCart(phone)} className="bg-slate-900 text-white p-4 rounded-2xl hover:bg-blue-600 transition-all shadow-xl active:scale-90"><ShoppingCart size={20} /></button>
+                {/* ================= PRODUCTS GRID ================= */}
+                <div className="flex-1 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 items-start content-start">
+                    {filteredPhones.length > 0 ? (
+                        filteredPhones.map((phone) => (
+                            <div key={phone.id} className="bg-white rounded-[2.5rem] border border-slate-200 p-3 flex flex-col hover:shadow-lg transition-shadow">
+                                <Link to={`/product/${phone.id}`} className="relative aspect-[3/4] overflow-hidden bg-slate-50 rounded-[2rem] flex items-center justify-center p-6 border border-slate-100">
+                                    <img src={phone.thumbnail} className="w-full h-full object-contain" alt={phone.title} />
+                                </Link>
+                                <div className="p-6 flex-1 text-left flex flex-col">
+                                    <span className="text-[10px] font-black text-blue-600 bg-blue-50 px-3 py-1 rounded-full uppercase mb-3 self-start">{phone.brand}</span>
+                                    <h3 className="text-xl font-bold text-slate-900 mb-2 line-clamp-1">{phone.title}</h3>
+                                    <div className="flex items-center gap-1 text-yellow-500 font-bold text-xs mb-6">
+                                        <Star size={12} fill="currentColor" /> {phone.rating}
+                                    </div>
+
+                                    <div className="mt-auto flex items-center justify-between">
+                                        <span className="text-2xl font-black text-slate-900">${phone.price}</span>
+                                        <div className="flex gap-2">
+                                            <button
+                                                onClick={() => addToCompare(phone)}
+                                                className="p-3 rounded-xl bg-slate-50 text-slate-500 hover:bg-slate-100 transition-colors"
+                                                title="Compare"
+                                            >
+                                                <GitCompare size={20} />
+                                            </button>
+                                            <button
+                                                onClick={() => handleAddToCart(phone)}
+                                                className="bg-slate-900 text-white p-3 rounded-xl hover:bg-blue-600 transition-colors"
+                                                title="Add to Cart"
+                                            >
+                                                <ShoppingCart size={20} />
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
+                        ))
+                    ) : (
+                        <div className="col-span-full py-20 text-center bg-white rounded-[2.5rem] border border-slate-200">
+                            <h3 className="text-2xl font-bold text-slate-900 mb-2">No smartphones found</h3>
+                            <p className="text-slate-500">Try adjusting your filters or search query.</p>
                         </div>
-                    ))}
+                    )}
                 </div>
             </div>
         </div>

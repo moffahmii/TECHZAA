@@ -14,36 +14,25 @@ import ProductFinder from "../components/ProductFinder";
 import ProductCard from "../components/ProductCard";
 import Trust from "../components/Trust";
 
-const FALLBACK_IMAGE = "/products/placeholder.png";
-
 export default function Home() {
     const [isQuizOpen, setIsQuizOpen] = useState(false);
 
-    // 🔥 smarter featured products (top rated)
+    // 🔥 Smarter featured products (top rated)
     const featuredProducts = useMemo(() => {
-        const all = [...smartphones, ...laptops];
-        return all
+        return [...smartphones, ...laptops]
             .sort((a, b) => b.rating - a.rating)
             .slice(0, 4);
     }, []);
 
-    // 🔥 image fallback handler
-    const handleImgError = (e) => {
-        e.target.src = FALLBACK_IMAGE;
-    };
-
     return (
         <div className="bg-[#01012c] min-h-screen font-sans relative overflow-hidden">
-
-            {/* Glow */}
-            <div className="absolute top-[-150px] right-[-150px] w-[400px] h-[400px]  blur-[120px] rounded-full"></div>
-
+            
             {/* ================= HERO ================= */}
             <section className="relative px-6 py-20 md:py-28 max-w-7xl mx-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
+                    
                     {/* LEFT */}
-                    <div className="animate-in fade-in slide-in-from-left-5 duration-700">
+                    <div>
                         <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-sm font-bold mb-6">
                             <Zap size={16} /> New Season, New Tech
                         </div>
@@ -51,7 +40,8 @@ export default function Home() {
                         <h1 className="text-5xl md:text-7xl font-black text-white leading-[1.1] mb-6">
                             <span className="bg-gradient-to-r from-blue-300 to-blue-700 bg-clip-text text-transparent">
                                 The Next Gen of{" "}
-                            </span>                            <span className="bg-gradient-to-r from-blue-600 to-cyan-400 text-white bg-clip-text text-transparent">
+                            </span>
+                            <span className="bg-gradient-to-r from-blue-600 to-cyan-400 text-white bg-clip-text text-transparent">
                                 Innovation
                             </span>{" "}
                             is Here.
@@ -64,14 +54,14 @@ export default function Home() {
                         <div className="flex flex-wrap gap-4">
                             <a
                                 href="#categories"
-                                className="bg-[#8706A1] text-white px-8 py-4 rounded-2xl font-bold hover:scale-[1.03] active:scale-95 transition-all"
+                                className="bg-[#8706A1] text-white px-8 py-4 rounded-2xl font-bold hover:bg-[#6a0480] transition-colors"
                             >
                                 Explore Categories
                             </a>
 
                             <Link
                                 to="/compare"
-                                className="bg-white border border-slate-200 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50"
+                                className="bg-white text-slate-900 border border-slate-200 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50 transition-colors"
                             >
                                 Compare Devices
                             </Link>
@@ -86,6 +76,7 @@ export default function Home() {
                                 TECHZO
                             </span>
                         </div>
+                        
                         <div className="grid grid-cols-2 gap-4 relative z-10">
                             <div className="bg-[#8706A1] rounded-[2rem] p-6 flex flex-col justify-end">
                                 <span className="text-3xl font-bold text-white">
@@ -113,7 +104,7 @@ export default function Home() {
             {/* ================= AI FINDER ================= */}
             <section className="px-6 py-14 max-w-7xl mx-auto">
                 <div className="bg-[#8706A1] rounded-[3rem] p-10 md:p-16 flex flex-col lg:flex-row gap-10">
-
+                    
                     <div className="flex-1 text-white">
                         <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full text-xs font-black mb-6">
                             <Sparkles size={14} /> AI Recommendation
@@ -130,7 +121,7 @@ export default function Home() {
                         {!isQuizOpen && (
                             <button
                                 onClick={() => setIsQuizOpen(true)}
-                                className="bg-white text-blue-700 px-8 py-4 rounded-2xl font-bold"
+                                className="bg-white text-blue-700 px-8 py-4 rounded-2xl font-bold hover:bg-slate-100 transition-colors"
                             >
                                 Start Finder
                             </button>
@@ -149,7 +140,7 @@ export default function Home() {
                     <h2 className="text-3xl text-white font-bold">Categories</h2>
                 </div>
 
-                {/* 1. تعريف التدرج اللوني - يتم إخفاؤه لكي لا يأخذ مساحة */}
+                {/* تعريف التدرج اللوني للأيقونات */}
                 <svg width="0" height="0" className="absolute">
                     <linearGradient id="icon-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stopColor="#080866" />
@@ -157,34 +148,30 @@ export default function Home() {
                     </linearGradient>
                 </svg>
 
-                {/* 2. الأيقونات والكروت */}
                 <div className="grid md:grid-cols-2 gap-8 max-w-7xl mx-auto px-6">
                     <Link
                         to="/laptops"
-                        className="bg-white p-12 rounded-3xl flex flex-col items-center justify-center shadow-sm"
+                        className="bg-white p-12 rounded-3xl flex flex-col items-center justify-center shadow-sm hover:shadow-md transition-shadow"
                     >
                         <h3 className="text-3xl text-[#8706A1] font-bold mb-3">Laptops</h3>
-                        {/* استخدام التدرج عن طريق خاصية stroke */}
                         <Laptop size={80} stroke="url(#icon-gradient)" />
                     </Link>
 
                     <Link
                         to="/smartphones"
-                        className="bg-white p-12 rounded-3xl flex flex-col items-center justify-center shadow-sm"
+                        className="bg-white p-12 rounded-3xl flex flex-col items-center justify-center shadow-sm hover:shadow-md transition-shadow"
                     >
                         <h3 className="text-3xl text-[#8706A1] font-bold mb-3">Phones</h3>
                         <Smartphone size={80} stroke="url(#icon-gradient)" />
                     </Link>
                 </div>
-
             </section>
 
             {/* ================= TRENDING ================= */}
             <section className="py-24 max-w-7xl mx-auto px-6">
-
-                <div className="flex justify-between mb-12">
+                <div className="flex items-center justify-between mb-12">
                     <h2 className="text-3xl text-white font-bold">Trending</h2>
-                    <Link to="/shop" className="text-blue-600 font-bold">
+                    <Link to="/shop" className="text-blue-600 font-bold flex items-center gap-1 hover:text-blue-500 transition-colors">
                         View All <ArrowRight size={18} />
                     </Link>
                 </div>
@@ -194,7 +181,6 @@ export default function Home() {
                         <ProductCard key={product.id} product={product} />
                     ))}
                 </div>
-
             </section>
 
             <Trust />
