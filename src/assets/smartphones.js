@@ -1,3 +1,17 @@
+// import iphone from "../assets/iphone.jpg";
+// import samsung from "../assets/Samsung Galaxy Z folds.jpg";
+// import vivo from "../assets/Vivo X100 Pro 5G.jpg";
+// import oppo from "../assets/OPPO Find X7.jpg";
+// import oneplus from "../assets/oneplus.jpg";
+// import xiaomi from "../assets/Xiaomi Redmi Note 13 Pro 5G.jpg";
+// import realme from "../assets/Realme GT 5 5G.jpg";
+// import poco from "../assets/Poco F6 Pro.jpg";
+// import pixel from "../assets/Google Pixel 8 Pro.jpg";
+// import sony from "../assets/Sony Xperia 1 V.jpg";
+// import honor from "../assets/Honor Magic6 Pro.jpg";
+// import huawei from "../assets/HUAWEI P60 Pro.jpg";
+// import nothing from "../assets/Nothing Phone.jpg";
+// import motorola from "../assets/Smartphone - MOTOROLA.jpg";
 export const smartphones = [
     {
         id: 1,

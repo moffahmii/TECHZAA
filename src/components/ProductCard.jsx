@@ -16,23 +16,23 @@ export default function ProductCard({ product }) {
         >
             <div className="aspect-square bg-slate-50 rounded-2xl mb-4 overflow-hidden relative">
 
-                {/* Trending Badge (Top Left) */}
+                {/* Trending Badge */}
                 {product.isTrending && (
                     <span className="absolute top-3 left-3 bg-blue-600 text-white text-xs px-3 py-1 rounded-full font-bold z-10">
                         Trending
                     </span>
                 )}
 
-                {/* Discount Badge (Top Right) - جديد */}
+                {/* Discount Badge */}
                 {hasDiscount && (
                     <span className="absolute top-3 right-3 bg-red-500 text-white text-xs px-3 py-1 rounded-full font-black z-10 shadow-sm">
                         -{product.discountPercentage}%
                     </span>
                 )}
 
-                {/* Image */}
+                {/* Image - تم تعديل الـ src ليسحب Thumbnail */}
                 <img
-                    src={product}
+                    src={product.thumbnail || product.image || "/placeholder.jpg"} 
                     alt={product.title}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 mix-blend-multiply"
@@ -55,7 +55,7 @@ export default function ProductCard({ product }) {
                 {product.title}
             </h4>
 
-            {/* Price Section - تم التعديل لعرض السعر قبل وبعد الخصم */}
+            {/* Price Section */}
             <div className="flex items-center gap-2 text-left mt-1">
                 {hasDiscount ? (
                     <>
