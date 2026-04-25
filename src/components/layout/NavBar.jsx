@@ -6,7 +6,8 @@ import {
     GitCompare,
     Menu,
     LogOut,
-    LayoutDashboard
+    LayoutDashboard,
+    User // ✅ تم إضافة أيقونة اليوزر هنا
 } from "lucide-react";
 
 import { AppContext } from "../../context/AppContext";
@@ -34,8 +35,8 @@ export default function Navbar() {
                 <div className="flex h-20 items-center justify-between">
 
                     {/* LOGO */}
-                    <Link to="/" className="text-2xl text-white font-bold">
-                        Tech<span className="text-blue-600">za</span>
+                    <Link to="/" className="text-2xl text-white font-bold tracking-wide">
+                        Tech<span className="text-blue-400">za</span>
                     </Link>
 
                     {/* SEARCH */}
@@ -44,24 +45,24 @@ export default function Navbar() {
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             placeholder="Search..."
-                            className="w-full px-4 py-2 rounded-xl bg-slate-100 outline-none"
+                            className="w-full px-4 py-2 rounded-xl bg-white/10 text-white placeholder-slate-300 outline-none border border-white/20 focus:border-white/50 transition-all"
                         />
                     </form>
 
                     {/* ACTIONS */}
-                    <div className="flex items-center gap-4 text-white">
+                    <div className="flex items-center gap-5 text-white">
 
                         {/* Compare */}
-                        <Link to="/compare">
-                            <GitCompare />
+                        <Link to="/compare" className="hover:text-blue-300 transition-colors">
+                            <GitCompare size={22} />
                         </Link>
 
                         {/* Cart */}
-                        <Link to="/cart" className="relative">
-                            <ShoppingCart />
+                        <Link to="/cart" className="relative hover:text-blue-300 transition-colors">
+                            <ShoppingCart size={22} />
 
                             {cartItems?.length > 0 && (
-                                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+                                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full">
                                     {cartItems.length}
                                 </span>
                             )}
@@ -69,31 +70,52 @@ export default function Navbar() {
 
                         {/* AUTH */}
                         {user ? (
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-4 border-l border-white/20 pl-4 ml-1">
 
-                                <span className="text-sm font-bold">
-                                    {user?.name?.split(" ")?.[0]}
-                                </span>
+                                {/* ✅ رابط البروفايل (أيقونة + الاسم) */}
+                                <Link 
+                                    to="/profile" 
+                                    title="My Profile"
+                                    className="flex items-center gap-2 hover:text-blue-300 transition-colors"
+                                >
+                                    <div className="bg-white/10 p-1.5 rounded-full">
+                                        <User size={18} />
+                                    </div>
+                                    <span className="text-sm font-bold hidden md:block">
+                                        {user?.name?.split(" ")?.[0]}
+                                    </span>
+                                </Link>
 
-                                {/* ADMIN */}
+                                {/* ADMIN Dashboard Link */}
                                 {user?.role === "admin" && (
-                                    <Link to="/dashboard">
-                                        <LayoutDashboard />
+                                    <Link 
+                                        to="/dashboard" 
+                                        title="Admin Dashboard"
+                                        className="hover:text-blue-300 transition-colors"
+                                    >
+                                        <LayoutDashboard size={20} />
                                     </Link>
                                 )}
 
-                                <button onClick={logout}>
-                                    <LogOut />
+                                {/* Logout */}
+                                <button 
+                                    onClick={logout} 
+                                    title="Logout"
+                                    className="hover:text-red-400 transition-colors ml-1"
+                                >
+                                    <LogOut size={20} />
                                 </button>
                             </div>
                         ) : (
-                            <div className="flex gap-3">
-                                <Link to="/login">Login</Link>
-                                <Link to="/register">Register</Link>
+                            <div className="flex gap-4 border-l border-white/20 pl-4 ml-1 text-sm font-bold">
+                                <Link to="/login" className="hover:text-blue-300 transition-colors">Login</Link>
+                                <Link to="/register" className="bg-white text-[#080866ff] px-4 py-1.5 rounded-full hover:bg-blue-100 transition-colors">
+                                    Register
+                                </Link>
                             </div>
                         )}
 
-                        <Menu className="md:hidden" />
+                        <Menu className="md:hidden cursor-pointer" size={24} />
                     </div>
 
                 </div>

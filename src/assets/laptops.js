@@ -1,4 +1,26 @@
 import mac16 from '../assets/MacBook-Pro-16-inch-M4-Pro-Chip-with-14-core-CPU-20-core-GPU-24GB-Unified-Memory-512GB-SSD-Storage-_6635_1.webp'
+import mac15 from '../assets/MacBook Air 15_ (2023) - Apple M2 mit 8‐Core CPU und 10-core GPU - 8GB RAM - SSD 512GB - QWERTY - Englisch.jpg'
+import dellxps from '../assets/Dell XPS 15 9530 15_ Core i7 2_4 GHz - SSD 512 GB - 16GB AZERTY - Französisch.jpg'
+import dellalienware from '../assets/Dell Alienware m18 R2_ il nuovo laptop con Intel di 14a generazione.jpg'
+import hpspecter from '../assets/HP Spectre X360 Laptop 14-ef0001TU (i7-1255U, 16GB , 1TB SSD, 13_5 WUXGA IPS TOUCH, Win11H + H&S).jpg'
+import hpvectus from '../assets/HP Victus 16-s0004ns gaming.jpg'
+import lenovothinkpad from '../assets/Lenovo ThinkPad X1 Carbon 14-inch (2019) - Core i5-8250U - 8 GB - SSD 256 GB.jpg'
+import lenvovlegion from '../assets/Lenovo Legion 5 15 Gaming Laptop.jpg'
+import asusrug from '../assets/ASUS - ROG Zephyrus G14 14_ Gaming Laptop - AMD Ryzen 7 - 16GB Memory - NVIDIA GeForce GTX 1660 Ti - 512GB SSD - Eclipse Gray.jpg'
+import acerpredator from '../assets/Acer Predator Helios 18 AI PH18-73 PH18-73-97XC 18_ Gaming Notebook - WQXGA - 250 Hz - Intel Core Ultra 9 275HX - 64 GB - 1 TB SSD - US International Keyboard - Black.jpg'
+import asuszenbok from '../assets/ASUS Zenbook Duo (2024) UX8406MA-PS99T Launched in the US ( Intel Core Ultra 9 _ Iris Xe Graphics _….jpg'
+import acerswif from '../assets/Acer Swift Go 16 OLED (SFG16-72-518S) Ultrabook_Laptop _ 16 Inch 3_2K OLED 120Hz Display _ Intel Core Ultra 5 125U _ 16 GB RAM _ 512 GB SSD _ Intel Graphics _ Windows 11 _ QWERTZ Keyboard _ Grey.jpg'
+import msistealth from '../assets/MSI Stealth A16 AI+ A3XWIG-043 AMD Ryzen AI 9 HX 370 Laptop 40,6 cm (16_) Quad HD+ 32 GB LPDDR5x-SDRAM 2 TB SSD NVIDIA GeForce RTX 5080 Wi-Fi 7.jpg'
+import msiraidar from '../assets/MSI Raider GE68 HX 16_ FHD+ 144Hz Gaming, i9-13950HX, 32GB, 1TB SSD, RTX 4060, W11H.jpg'
+import razerblade from '../assets/Razer Blade 15 Base Gaming Laptop 2020_ Intel Core i7-10750H 6-Core, NVIDIA GeForce GTX 1660 Ti, 15_6_ FHD 1080p 120Hz, 16GB RAM, 256GB SSD, CNC Aluminum, Chroma RGB Lighting, Black,Windows 10 Home.jpg'
+import surface from '../assets/B0D925VDPM.jpg'
+import lggram from '../assets/LG gram 17Z90TL - 17 Inch 2_5K IPS Ultra-Lightweight Laptop, Intel Core Ultra 7 258V 47TOPS NPU - EVO Edition, 32GB RAM, 1TB SSD, Windows 11 Home,.jpg'
+import galaxybook from '../assets/Samsung Galaxy Books _ Galaxy Book3, Book2, Pro _ Samsung US.jpg'
+import huaweimatebook from '../assets/Huawei MateBook X Pro 2020 Laptop, touchscreen FullView Ultrabook da 13_9 Pollici, Intel i5 10210U, 16 GB RAM, 512 GB SSD, NVIDIA GeForce MX250, Huawei Share, Windows 10 Home, Grigio_Verde Smeraldo.jpg'
+import gigabyte from '../assets/How to download the Android 14 Beta 1 on your phone _ Cloudorian Tech Blog.jpg'
+import asusvivo from '../assets/ASUS Vivobook-M1607KA 16_ WUXGA 1920x1200 IPS Laptop 4-Core AMD Ryzen AI 5 330 16GB LPDDR5 512GB SSD AMD Radeon Graphics Shared Wi-Fi 6 1080p + IR.jpg'
+import hpenvy from '../assets/hp envy.jpg'
+
 export const laptops = [
 
     {
@@ -18,7 +40,7 @@ export const laptops = [
         price: 1299,
         rating: 4.8,
         stock: 20,
-        thumbnail: "https://dummyjson.com/image/i/products/6/2.png",
+        thumbnail: mac15,
         specs: { storage: "256GB SSD", ram: "8GB", processor: "M2" }
     },
     {
@@ -28,7 +50,7 @@ export const laptops = [
         price: 2199,
         rating: 4.8,
         stock: 12,
-        thumbnail: "https://dummyjson.com/image/i/products/8/1.jpg",
+        thumbnail: dellxps,
         specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i9" }
     },
     {
@@ -38,7 +60,7 @@ export const laptops = [
         price: 2999,
         rating: 4.9,
         stock: 4,
-        thumbnail: "https://dummyjson.com/image/i/products/8/2.jpg",
+        thumbnail: dellalienware,
         specs: { storage: "2TB SSD", ram: "64GB", processor: "Intel i9" }
     },
     {
@@ -48,7 +70,7 @@ export const laptops = [
         price: 1399,
         rating: 4.7,
         stock: 15,
-        thumbnail: "https://dummyjson.com/image/i/products/10/1.jpg",
+        thumbnail: hpspecter,
         specs: { storage: "512GB SSD", ram: "16GB", processor: "Intel i7" }
     },
     {
@@ -58,7 +80,7 @@ export const laptops = [
         price: 899,
         rating: 4.2,
         stock: 30,
-        thumbnail: "https://dummyjson.com/image/i/products/10/2.jpg",
+        thumbnail: hpvectus,
         specs: { storage: "512GB SSD", ram: "16GB", processor: "Intel i5" }
     },
     {
@@ -68,7 +90,7 @@ export const laptops = [
         price: 1699,
         rating: 4.8,
         stock: 10,
-        thumbnail: "https://dummyjson.com/image/i/products/11/1.jpg",
+        thumbnail: lenovothinkpad,
         specs: { storage: "512GB SSD", ram: "16GB", processor: "Intel i7" }
     },
     {
@@ -78,7 +100,7 @@ export const laptops = [
         price: 1499,
         rating: 4.7,
         stock: 14,
-        thumbnail: "https://dummyjson.com/image/i/products/11/2.jpg",
+        thumbnail: lenvovlegion,
         specs: { storage: "1TB SSD", ram: "32GB", processor: "Ryzen 7" }
     },
     {
@@ -88,7 +110,7 @@ export const laptops = [
         price: 1599,
         rating: 4.9,
         stock: 8,
-        thumbnail: "https://dummyjson.com/image/i/products/9/1.jpg",
+        thumbnail: asusrug,
         specs: { storage: "1TB SSD", ram: "16GB", processor: "Ryzen 9" }
     },
     {
@@ -98,7 +120,7 @@ export const laptops = [
         price: 1699,
         rating: 4.9,
         stock: 10,
-        thumbnail: "https://dummyjson.com/image/i/products/9/2.jpg",
+        thumbnail: asuszenbok,
         specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel Ultra 7" }
     },
     {
@@ -108,7 +130,7 @@ export const laptops = [
         price: 2299,
         rating: 4.8,
         stock: 12,
-        thumbnail: "https://dummyjson.com/image/i/products/12/1.jpg",
+        thumbnail: acerpredator,
         specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i9" }
     },
     {
@@ -118,7 +140,7 @@ export const laptops = [
         price: 1100,
         rating: 4.3,
         stock: 25,
-        thumbnail: "https://dummyjson.com/image/i/products/12/2.jpg",
+        thumbnail: acerswif,
         specs: { storage: "512GB SSD", ram: "16GB", processor: "Ryzen 7" }
     },
     {
@@ -128,7 +150,7 @@ export const laptops = [
         price: 1999,
         rating: 4.6,
         stock: 9,
-        thumbnail: "https://dummyjson.com/image/i/products/13/1.jpg",
+        thumbnail: msistealth,
         specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i7" }
     },
     {
@@ -138,7 +160,7 @@ export const laptops = [
         price: 2599,
         rating: 4.7,
         stock: 7,
-        thumbnail: "https://dummyjson.com/image/i/products/13/2.jpg",
+        thumbnail: msiraidar,
         specs: { storage: "2TB SSD", ram: "32GB", processor: "Intel i9" }
     },
     {
@@ -148,7 +170,7 @@ export const laptops = [
         price: 2499,
         rating: 4.7,
         stock: 6,
-        thumbnail: "https://dummyjson.com/image/i/products/14/1.jpg",
+        thumbnail: razerblade,
         specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i9" }
     },
     {
@@ -158,7 +180,7 @@ export const laptops = [
         price: 999,
         rating: 4.5,
         stock: 18,
-        thumbnail: "https://dummyjson.com/image/i/products/15/1.jpg",
+        thumbnail: surface,
         specs: { storage: "256GB SSD", ram: "8GB", processor: "Intel i5" }
     },
     {
@@ -168,7 +190,7 @@ export const laptops = [
         price: 1499,
         rating: 4.6,
         stock: 10,
-        thumbnail: "https://dummyjson.com/image/i/products/16/1.jpg",
+        thumbnail: lggram,
         specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" }
     },
     {
@@ -178,7 +200,7 @@ export const laptops = [
         price: 2199,
         rating: 4.7,
         stock: 7,
-        thumbnail: "https://dummyjson.com/image/i/products/17/1.jpg",
+        thumbnail: galaxybook,
         specs: { storage: "1TB SSD", ram: "32GB", processor: "Intel i9" }
     },
     {
@@ -188,18 +210,8 @@ export const laptops = [
         price: 1599,
         rating: 4.7,
         stock: 8,
-        thumbnail: "https://dummyjson.com/image/i/products/18/1.jpg",
+        thumbnail: huaweimatebook,
         specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" }
-    },
-    {
-        id: 20,
-        title: "Framework Laptop 16",
-        brand: "Framework",
-        price: 1399,
-        rating: 5,
-        stock: 15,
-        thumbnail: "https://dummyjson.com/image/i/products/19/1.jpg",
-        specs: { storage: "512GB SSD", ram: "16GB", processor: "Ryzen 7" }
     },
     {
         id: 21,
@@ -208,7 +220,7 @@ export const laptops = [
         price: 1450,
         rating: 4.4,
         stock: 11,
-        thumbnail: "https://dummyjson.com/image/i/products/20/1.jpg",
+        thumbnail: gigabyte,
         specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" }
     },
     {
@@ -218,7 +230,7 @@ export const laptops = [
         price: 1099,
         rating: 4.5,
         stock: 20,
-        thumbnail: "https://dummyjson.com/image/i/products/9/3.jpg",
+        thumbnail: asusvivo,
         specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" }
     },
     {
@@ -228,27 +240,7 @@ export const laptops = [
         price: 1299,
         rating: 4.6,
         stock: 13,
-        thumbnail: "https://dummyjson.com/image/i/products/10/3.jpg",
+        thumbnail: hpenvy,
         specs: { storage: "1TB SSD", ram: "16GB", processor: "Intel i7" }
     },
-    {
-        id: 24,
-        title: "Dell Inspiron 14",
-        brand: "Dell",
-        price: 899,
-        rating: 4.3,
-        stock: 22,
-        thumbnail: "https://dummyjson.com/image/i/products/8/3.jpg",
-        specs: { storage: "512GB SSD", ram: "16GB", processor: "Intel i5" }
-    },
-    {
-        id: 25,
-        title: "Lenovo IdeaPad Slim 5",
-        brand: "Lenovo",
-        price: 799,
-        rating: 4.2,
-        stock: 30,
-        thumbnail: "https://dummyjson.com/image/i/products/11/3.jpg",
-        specs: { storage: "512GB SSD", ram: "16GB", processor: "Ryzen 5" }
-    }
 ];

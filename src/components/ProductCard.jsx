@@ -3,6 +3,12 @@ import { Link } from "react-router-dom";
 import { Zap } from "lucide-react";
 
 export default function ProductCard({ product }) {
+    // حساب الخصم والسعر النهائي
+    const hasDiscount = product.discountPercentage > 0;
+    const finalPrice = hasDiscount 
+        ? product.price - (product.price * (product.discountPercentage / 100)) 
+        : product.price;
+
     return (
         <Link
             to={`/product/${product.id}`}
@@ -10,10 +16,17 @@ export default function ProductCard({ product }) {
         >
             <div className="aspect-square bg-slate-50 rounded-2xl mb-4 overflow-hidden relative">
 
-                {/* Trending Badge */}
+                {/* Trending Badge (Top Left) */}
                 {product.isTrending && (
                     <span className="absolute top-3 left-3 bg-blue-600 text-white text-xs px-3 py-1 rounded-full font-bold z-10">
                         Trending
+                    </span>
+                )}
+
+                {/* Discount Badge (Top Right) - جديد */}
+                {hasDiscount && (
+                    <span className="absolute top-3 right-3 bg-red-500 text-white text-xs px-3 py-1 rounded-full font-black z-10 shadow-sm">
+                        -{product.discountPercentage}%
                     </span>
                 )}
 
@@ -22,11 +35,11 @@ export default function ProductCard({ product }) {
                     src={product.thumbnail}
                     alt={product.title}
                     loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 mix-blend-multiply"
                 />
 
                 {/* Hover Overlay */}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300"></div>
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-all duration-300"></div>
 
                 {/* Quick Action */}
                 <button className="absolute bottom-3 right-3 bg-white p-2 rounded-xl shadow-lg opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
@@ -38,13 +51,21 @@ export default function ProductCard({ product }) {
                 {product.brand}
             </p>
 
-            <h4 className="font-bold text-slate-900 mb-1 text-left">
+            <h4 className="font-bold text-slate-900 mb-1 text-left truncate">
                 {product.title}
             </h4>
 
-            <p className="text-lg font-black text-slate-900 text-left">
-                ${product.price}
-            </p>
+            {/* Price Section - تم التعديل لعرض السعر قبل وبعد الخصم */}
+            <div className="flex items-center gap-2 text-left mt-1">
+                {hasDiscount ? (
+                    <>
+                        <span className="text-lg font-black text-slate-900">${finalPrice.toFixed(2)}</span>
+                        <span className="text-sm font-bold text-slate-400 line-through">${product.price}</span>
+                    </>
+                ) : (
+                    <span className="text-lg font-black text-slate-900">${product.price}</span>
+                )}
+            </div>
         </Link>
     );
 }

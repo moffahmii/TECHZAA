@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import { Trash2, Plus, ArrowLeft, CheckCircle2, Star } from "lucide-react";
+import { Trash2, ArrowLeft, Star, Award, Zap, DollarSign } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AppContext } from "../context/AppContext";
 
@@ -18,14 +18,32 @@ export default function Compare() {
     localStorage.setItem("compareList", JSON.stringify(newList));
   };
 
-  const highestRated = compareItems.length > 0 ? Math.max(...compareItems.map((item) => item.rating || 0)) : null;
+  // --- منطق الاستنتاج الذكي (Dynamic Verdict) ---
+  const generateVerdict = () => {
+    if (compareItems.length < 2) return null;
+
+    // 1. الأفضل تقييماً
+    const topRated = [...compareItems].sort((a, b) => (b.rating || 0) - (a.rating || 0))[0];
+    
+    // 2. الأرخص سعراً (Value King)
+    const cheapest = [...compareItems].sort((a, b) => a.price - b.price)[0];
+
+    // 3. الأغلى (غالباً بيكون الـ Flagship)
+    const flagship = [...compareItems].sort((a, b) => b.price - a.price)[0];
+
+    return { topRated, cheapest, flagship };
+  };
+
+  const verdict = generateVerdict();
 
   return (
     <div className="min-h-screen bg-slate-50 py-14 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex justify-between items-center mb-14 text-left">
+      <div className="max-w-7xl mx-auto text-left">
+        <div className="flex justify-between items-center mb-14">
           <div>
-            <Link to="/" className="text-blue-600 flex items-center gap-2 font-bold mb-3 hover:gap-3 transition-all"><ArrowLeft size={18} /> Back to Shop</Link>
+            <Link to="/" className="text-blue-600 flex items-center gap-2 font-bold mb-3 hover:gap-3 transition-all">
+              <ArrowLeft size={18} /> Back to Shop
+            </Link>
             <h1 className="text-5xl font-black text-slate-900 tracking-tight">Compare Devices</h1>
           </div>
           {compareItems.length > 0 && (
@@ -39,17 +57,16 @@ export default function Compare() {
             <Link to="/smartphones" className="bg-blue-600 text-white px-8 py-3 rounded-2xl font-bold">Browse Devices</Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-[250px_repeat(auto-fit,minmax(280px,1fr))] bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden">
-            <div className="hidden md:block bg-slate-50 p-8 pt-[300px] space-y-14 border-r border-slate-100 text-left">
-              {["Brand", "Price", "Storage", "Rating"].map((label) => (
-                <div key={label} className="font-bold text-slate-400 uppercase tracking-widest text-xs border-b pb-4">{label}</div>
-              ))}
-            </div>
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-[250px_repeat(auto-fit,minmax(280px,1fr))] bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden mb-10">
+              <div className="hidden md:block bg-slate-50 p-8 pt-[300px] space-y-14 border-r border-slate-100">
+                {["Brand", "Price", "Storage", "Rating"].map((label) => (
+                  <div key={label} className="font-bold text-slate-400 uppercase tracking-widest text-xs border-b pb-4">{label}</div>
+                ))}
+              </div>
 
-            {compareItems.map((item) => {
-              const isBest = item.rating === highestRated;
-              return (
-                <div key={item.id} className={`relative p-8 border-r border-slate-100 text-left ${isBest ? "bg-emerald-50/40" : ""}`}>
+              {compareItems.map((item) => (
+                <div key={item.id} className="relative p-8 border-r border-slate-100">
                   <button onClick={() => removeFromCompare(item.id)} className="absolute top-4 right-4 text-slate-300 hover:text-red-500 transition"><Trash2 size={20} /></button>
                   <div className="text-center mb-12">
                     <img src={item.thumbnail} className="h-40 mx-auto object-contain mb-6" alt="" />
@@ -65,9 +82,52 @@ export default function Compare() {
                     <button onClick={() => addToCart(item)} className="w-full bg-blue-600 text-white font-bold py-4 rounded-2xl active:scale-95 transition-all shadow-lg shadow-blue-200">Add to Cart</button>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+
+            {/* --- قسم الاستنتاج الذكي (Smart Conclusion) --- */}
+            {verdict && (
+              <div className="bg-slate-900 rounded-[3rem] p-10 text-white shadow-2xl relative overflow-hidden">
+                <div className="relative z-10">
+                  <h2 className="text-3xl font-black mb-8 flex items-center gap-3">
+                    <Zap className="text-yellow-400 fill-yellow-400" /> TECHZO Verdict
+                  </h2>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {/* Recommendation 1: Highest Rated */}
+                    <div className="bg-white/5 border border-white/10 p-6 rounded-[2rem] hover:bg-white/10 transition-colors">
+                      <div className="flex items-center gap-4 mb-4">
+                        <div className="p-3 bg-blue-500/20 text-blue-400 rounded-xl"><Award /></div>
+                        <h4 className="font-bold text-lg">Top Performance Choice</h4>
+                      </div>
+                      <p className="text-slate-400 text-sm leading-relaxed">
+                        If you prioritize quality and user satisfaction, <strong>{verdict.topRated.title}</strong> is our winner with a rating of <strong>{verdict.topRated.rating}/5</strong>. It's currently the highest-rated device in your list.
+                      </p>
+                    </div>
+
+                    {/* Recommendation 2: Best Value */}
+                    <div className="bg-white/5 border border-white/10 p-6 rounded-[2rem] hover:bg-white/10 transition-colors">
+                      <div className="flex items-center gap-4 mb-4">
+                        <div className="p-3 bg-emerald-500/20 text-emerald-400 rounded-xl"><DollarSign /></div>
+                        <h4 className="font-bold text-lg">Budget Friendly (Value)</h4>
+                      </div>
+                      <p className="text-slate-400 text-sm leading-relaxed">
+                        Looking to save? <strong>{verdict.cheapest.title}</strong> is the most affordable option at <strong>${verdict.cheapest.price}</strong>. It offers the core features you need without breaking the bank.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 pt-8 border-t border-white/10 text-center">
+                    <p className="text-slate-500 text-xs font-bold uppercase tracking-widest">
+                      Comparison based on current items in your list
+                    </p>
+                  </div>
+                </div>
+                {/* Background Decoration */}
+                <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 blur-[120px] -z-0"></div>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

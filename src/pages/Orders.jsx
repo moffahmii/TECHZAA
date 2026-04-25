@@ -1,57 +1,123 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext } from "react";
+import { AppContext } from "../context/AppContext";
+import { Package, Clock, CheckCircle, Truck } from "lucide-react";
 
 export default function Orders() {
-    const [orders, setOrders] = useState([]);
+    // 1. جلب الداتا والدوال من الـ Context بدلاً من LocalStorage المباشر
+    const { orders, user, updateOrderStatus } = useContext(AppContext);
 
-    useEffect(() => {
-        const data = JSON.parse(localStorage.getItem("orders")) || [];
-        setOrders(data);
-    }, []);
+    // 2. تصفية الأوردرات: لو أدمن يشوف الكل، لو يوزر يشوف طلباته هو بس
+    const displayOrders = user?.role === "admin"
+        ? orders
+        : orders.filter((o) => o.userName === user?.email || o.userId === user?.email);
 
-    const user = JSON.parse(localStorage.getItem("user"));
+    // دالة لتلوين الحالة
+    const getStatusStyle = (status) => {
+        switch (status) {
+            case 'Shipped': return 'bg-blue-50 text-blue-600 border-blue-200';
+            case 'Delivered': return 'bg-emerald-50 text-emerald-600 border-emerald-200';
+            case 'Cancelled': return 'bg-red-50 text-red-600 border-red-200';
+            default: return 'bg-orange-50 text-orange-600 border-orange-200'; // Processing
+        }
+    };
 
-    const userOrders = orders.filter(
-        (o) => o.userId === user?.email
+    // دالة لأيقونة الحالة
+    const getStatusIcon = (status) => {
+        switch (status) {
+            case 'Shipped': return <Truck size={16} />;
+            case 'Delivered': return <CheckCircle size={16} />;
+            default: return <Clock size={16} />;
+        }
+    };
+
+    if (!user) return (
+        <div className="min-h-screen flex items-center justify-center bg-slate-50">
+            <h2 className="text-xl font-bold text-slate-400">Please login to view orders.</h2>
+        </div>
     );
 
     return (
-        <div className="min-h-screen bg-slate-50 pt-20 px-6">
+        <div className="min-h-screen bg-slate-50 pt-20 px-6 pb-20 font-sans text-left">
             <div className="max-w-5xl mx-auto">
 
-                <h1 className="text-4xl font-black mb-10">
-                    My Orders
+                <h1 className="text-4xl font-black mb-10 flex items-center gap-4 text-slate-900">
+                    <Package className="text-blue-600" size={36} />
+                    {user?.role === "admin" ? "Manage All Orders" : "My Orders"}
                 </h1>
 
-                {userOrders.length === 0 ? (
-                    <p className="text-slate-500">No orders yet</p>
+                {displayOrders.length === 0 ? (
+                    <div className="bg-white border-2 border-dashed border-slate-200 rounded-[2rem] py-20 text-center">
+                        <Package size={48} className="mx-auto mb-4 text-slate-300" />
+                        <p className="text-slate-400 font-bold text-lg">No orders yet.</p>
+                    </div>
                 ) : (
                     <div className="space-y-6">
-                        {userOrders.map((order) => (
+                        {displayOrders.map((order) => (
                             <div
                                 key={order.id}
-                                className="bg-white p-6 rounded-2xl shadow"
+                                className="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-slate-100 hover:shadow-md transition-shadow"
                             >
-                                <div className="flex justify-between mb-4">
-                                    <p className="font-bold">
-                                        Order #{order.id}
-                                    </p>
-                                    <span className="text-blue-600 font-bold">
-                                        {order.status}
-                                    </span>
+                                {/* Header of Order Card */}
+                                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-6 border-b border-slate-50">
+                                    <div>
+                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                                            Order ID
+                                        </p>
+                                        <p className="font-bold text-slate-900 text-lg">{order.id}</p>
+                                        <p className="text-xs font-medium text-slate-500 mt-1">{order.date}</p>
+                                    </div>
+
+                                    <div className="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8">
+                                        
+                                        {/* Dynamic Status Section */}
+                                        <div className="flex flex-col">
+                                            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 hidden md:block">Status</p>
+                                            
+                                            {/* لو يوزر أدمن: نعرض Dropdown للتحكم في الحالة */}
+                                            {user?.role === 'admin' ? (
+                                                <select 
+                                                    value={order.status || 'Processing'}
+                                                    onChange={(e) => updateOrderStatus(order.id, e.target.value)}
+                                                    className={`font-bold text-sm outline-none px-4 py-2 rounded-xl appearance-none cursor-pointer border ${getStatusStyle(order.status || 'Processing')} transition-colors`}
+                                                >
+                                                    <option value="Processing">Processing</option>
+                                                    <option value="Shipped">Shipped</option>
+                                                    <option value="Delivered">Delivered</option>
+                                                    <option value="Cancelled">Cancelled</option>
+                                                </select>
+                                            ) : (
+                                                /* لو يوزر عادي: نعرض بادج الحالة فقط */
+                                                <span className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold border ${getStatusStyle(order.status || 'Processing')}`}>
+                                                    {getStatusIcon(order.status)} {order.status || 'Processing'}
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <div className="text-left md:text-right">
+                                            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total</p>
+                                            <p className="text-2xl font-black text-blue-600">${Number(order.total).toLocaleString()}</p>
+                                        </div>
+                                    </div>
                                 </div>
 
-                                <p className="text-slate-500 mb-3">
-                                    Total: ${order.total}
-                                </p>
-
-                                <div className="space-y-2">
-                                    {order.items.map((item) => (
+                                {/* Order Items List */}
+                                <div className="space-y-3">
+                                    {order.items?.map((item) => (
                                         <div
                                             key={item.id}
-                                            className="flex justify-between text-sm"
+                                            className="flex justify-between items-center bg-slate-50 p-4 rounded-2xl"
                                         >
-                                            <span>{item.title}</span>
-                                            <span>x{item.qty}</span>
+                                            <div className="flex items-center gap-4">
+                                                {/* عرض صورة المنتج إن وجدت */}
+                                                <div className="w-12 h-12 bg-white rounded-xl p-1 flex-shrink-0">
+                                                    <img src={item.thumbnail} alt={item.title} className="w-full h-full object-contain mix-blend-multiply" />
+                                                </div>
+                                                <div>
+                                                    <p className="font-bold text-sm text-slate-800">{item.title}</p>
+                                                    <p className="text-[10px] font-black text-slate-400 uppercase">Qty: {item.qty}</p>
+                                                </div>
+                                            </div>
+                                            <p className="font-bold text-slate-900">${(item.price * item.qty).toLocaleString()}</p>
                                         </div>
                                     ))}
                                 </div>
