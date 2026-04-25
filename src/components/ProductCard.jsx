@@ -32,7 +32,7 @@ export default function ProductCard({ product }) {
 
                 {/* Image */}
                 <img
-                    src={product.thumbnail}
+                    src={product}
                     alt={product.title}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 mix-blend-multiply"
