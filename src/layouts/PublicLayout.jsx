@@ -2,7 +2,7 @@ import React from 'react'
 import NavBar from '../components/layout/NavBar'
 import { Outlet } from 'react-router-dom'
 import Footer from '../components/layout/Footer'
-import ChatBot from '../components/ChatBot' // تأكد من المسار اللي حفظت فيه ملف البوت
+import ChatBot from '../components/ChatBot' 
 
 export default function PublicLayout() {
     return (
@@ -11,9 +11,7 @@ export default function PublicLayout() {
             <main>
                 <Outlet />
             </main>
-
             <ChatBot />
-
             <Footer />
         </>
     )

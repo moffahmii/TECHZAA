@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { AppContext } from '../context/AppContext';
 import { 
     Trash2, 
@@ -11,34 +11,43 @@ import {
     Clock, 
     ArrowRight, 
     Calendar,
-    Users // تم إضافة أيقونة المستخدمين
+    Users 
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
+/**
+ * OwnerDashboard Component: The central management hub for administrators.
+ * Provides business analytics, quick product entry, and recent order tracking.
+ */
 export default function OwnerDashboard() {
     const { products, deleteProduct, addProduct, user, orders, getAnalytics, loading } = useContext(AppContext);
     
-    // حالة لإضافة منتج سريع
+    // Local state for the "Quick Add" product form
     const [newP, setNewP] = useState({ title: '', price: '', category: 'smartphone', brand: '', thumbnail: '', stock: '' });
     
-    // حالة لتتبع فلتر الوقت للإحصائيات
+    // Timeframe filter for dynamic analytics (All, Weekly, Monthly)
     const [timeframe, setTimeframe] = useState('all');
 
     const navigate = useNavigate();
 
-    // جلب الإحصائيات بناءً على الفلتر المختار
+    // Fetch analytics data based on the selected timeframe
     const stats = getAnalytics(timeframe);
 
-    // 1. حالة التحميل: منع الوميض المزعج أثناء قراءة بيانات المستخدم
+    /**
+     * Global Loading State: Prevents UI flickering while 
+     * resolving user session or initial data.
+     */
     if (loading) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50">
-                <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
             </div>
         );
     }
 
-    // 2. حماية الصفحة (للمديرين فقط)
+    /**
+     * Security Check: Restricts access to Admin roles only.
+     */
     if (!user || user.role !== 'admin') {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50">
@@ -60,7 +69,7 @@ export default function OwnerDashboard() {
         <div className="min-h-screen bg-slate-50 p-6 md:p-10 font-sans text-left">
             <div className="max-w-7xl mx-auto">
 
-                {/* --- 1. Header & Quick Actions --- */}
+                {/* --- Section 1: Dashboard Header & Timeframe Filters --- */}
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
                     <div>
                         <h1 className="text-4xl font-black text-slate-900 flex items-center gap-4 mb-2">
@@ -83,7 +92,7 @@ export default function OwnerDashboard() {
                                 <button 
                                     key={tf}
                                     onClick={() => setTimeframe(tf)}
-                                    className={`px-4 py-2 text-xs font-bold rounded-xl transition-all capitalize whitespace-nowrap ${timeframe === tf ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20' : 'text-slate-500 hover:bg-slate-50'}`}
+                                    className={`px-4 py-2 text-xs font-bold rounded-xl transition-all capitalize whitespace-nowrap ${timeframe === tf ? 'bg-blue-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-50'}`}
                                 >
                                     {tf}
                                 </button>
@@ -92,52 +101,49 @@ export default function OwnerDashboard() {
                     </div>
                 </div>
 
-                {/* --- 2. Analytics Cards --- */}
+                {/* --- Section 2: Analytics Overview Cards --- */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 text-left">
-                    {/* Revenue Card */}
-                    <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100 transition-transform hover:-translate-y-1 duration-300">
+                    {/* Financial Stats */}
+                    <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100 hover:-translate-y-1 transition-transform">
                         <div className="bg-blue-50 w-12 h-12 rounded-2xl flex items-center justify-center mb-4 text-blue-600">
                             <DollarSign size={24} />
                         </div>
-                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Revenue</p>
+                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Revenue</p>
                         <h3 className="text-3xl font-black text-slate-900">${stats.totalRevenue.toLocaleString()}</h3>
                     </div>
 
-                    {/* Sales Card */}
-                    <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100 transition-transform hover:-translate-y-1 duration-300">
+                    {/* Operational Stats */}
+                    <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100 hover:-translate-y-1 transition-transform">
                         <div className="bg-emerald-50 w-12 h-12 rounded-2xl flex items-center justify-center mb-4 text-emerald-600">
                             <ShoppingBag size={24} />
                         </div>
-                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Sales Count</p>
+                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Orders Handled</p>
                         <h3 className="text-3xl font-black text-slate-900">{stats.totalOrders}</h3>
                     </div>
 
-                    {/* Users Card - الإضافة الجديدة */}
-                    <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100 transition-transform hover:-translate-y-1 duration-300">
+                    {/* Customer Base Stats */}
+                    <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100 hover:-translate-y-1 transition-transform">
                         <div className="bg-purple-50 w-12 h-12 rounded-2xl flex items-center justify-center mb-4 text-purple-600">
                             <Users size={24} />
                         </div>
-                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Customers</p>
+                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Registered Customers</p>
                         <h3 className="text-3xl font-black text-slate-900">{stats.totalUsers}</h3>
                     </div>
 
-                    {/* Best Seller Card */}
-                    <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100 relative overflow-hidden group transition-transform hover:-translate-y-1 duration-300">
-                        <div className="relative z-10">
-                            <div className="bg-orange-50 w-12 h-12 rounded-2xl flex items-center justify-center mb-4 text-orange-600">
-                                <TrendingUp size={24} />
-                            </div>
-                            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Inventory Status</p>
-                            <h3 className="text-xl font-black text-slate-900">{products.length} Products</h3>
-                            <p className="text-xs font-bold text-orange-600 mt-1">Live Catalog</p>
+                    {/* Inventory Snapshot */}
+                    <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100 hover:-translate-y-1 transition-transform">
+                        <div className="bg-orange-50 w-12 h-12 rounded-2xl flex items-center justify-center mb-4 text-orange-600">
+                            <TrendingUp size={24} />
                         </div>
+                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Stock Items</p>
+                        <h3 className="text-3xl font-black text-slate-900">{products.length} Units</h3>
                     </div>
                 </div>
 
-                {/* --- 3. Main Layout --- */}
+                {/* --- Section 3: Main Management Grid --- */}
                 <div className="grid grid-cols-1 xl:grid-cols-3 gap-10">
 
-                    {/* Left: Quick Inventory */}
+                    {/* Column: Inventory Control & Quick Add */}
                     <div className="xl:col-span-2 space-y-8">
                         <div className="flex items-center justify-between">
                             <h2 className="text-2xl font-black text-slate-900">Recent Products</h2>
@@ -146,7 +152,7 @@ export default function OwnerDashboard() {
                             </button>
                         </div>
 
-                        {/* Quick Add Form */}
+                        {/* Quick Action: New Product Form */}
                         <div className="bg-white p-4 rounded-[2rem] shadow-sm border border-slate-100 grid grid-cols-1 md:grid-cols-5 gap-3">
                             <input
                                 placeholder="Title"
@@ -180,30 +186,30 @@ export default function OwnerDashboard() {
                             </button>
                         </div>
 
-                        {/* Compact Table */}
+                        {/* Simplified Inventory Preview Table */}
                         <div className="bg-white rounded-[2.5rem] border border-slate-100 overflow-hidden shadow-xl">
                             <table className="w-full text-left">
-                                <thead className="bg-slate-50 text-slate-400 text-[10px] font-black uppercase tracking-widest">
+                                <thead className="bg-slate-50 text-slate-400 text-[10px] font-black uppercase tracking-widest border-b border-slate-100">
                                     <tr>
-                                        <th className="p-6">Product</th>
-                                        <th className="p-6">Price</th>
-                                        <th className="p-6 text-center">Stock</th>
+                                        <th className="p-6">Product Preview</th>
+                                        <th className="p-6">Unit Price</th>
+                                        <th className="p-6 text-center">In Stock</th>
                                         <th className="p-6 text-center">Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-50 text-left">
+                                <tbody className="divide-y divide-slate-50">
                                     {products.slice(0, 5).map(p => (
                                         <tr key={p.id} className="hover:bg-slate-50/50 transition-colors">
                                             <td className="p-6 flex items-center gap-4">
-                                                <div className="w-10 h-10 bg-slate-100 rounded-lg flex-shrink-0 p-1">
+                                                <div className="w-10 h-10 bg-slate-100 rounded-lg p-1 flex-shrink-0">
                                                     <img src={p.thumbnail} className="w-full h-full object-contain mix-blend-multiply" alt="" />
                                                 </div>
-                                                <p className="font-bold text-slate-800 text-sm truncate max-w-[120px]">{p.title}</p>
+                                                <p className="font-bold text-slate-800 text-sm truncate max-w-[150px]">{p.title}</p>
                                             </td>
                                             <td className="p-6 font-black text-slate-900 text-sm">${p.price}</td>
                                             <td className="p-6 text-center">
                                                 <span className={`px-3 py-1 rounded-lg text-[10px] font-bold ${p.stock < 10 ? 'bg-red-50 text-red-600' : 'bg-slate-100 text-slate-600'}`}>
-                                                    {p.stock}
+                                                    {p.stock} units
                                                 </span>
                                             </td>
                                             <td className="p-6 text-center">
@@ -219,19 +225,19 @@ export default function OwnerDashboard() {
                         </div>
                     </div>
 
-                    {/* Right: Recent Sales */}
+                    {/* Column: Real-time Sales Ticker */}
                     <div className="space-y-8">
                         <div className="flex items-center justify-between">
                             <h2 className="text-2xl font-black text-slate-900 flex items-center gap-3">
-                                <Clock className="text-orange-500" /> Recent
+                                <Clock className="text-orange-500" /> Live Feed
                             </h2>
-                            <button onClick={() => navigate('/orders')} className="text-sm font-bold text-blue-600 hover:underline">All Orders</button>
+                            <button onClick={() => navigate('/orders')} className="text-sm font-bold text-blue-600 hover:underline">All History</button>
                         </div>
                         <div className="space-y-4">
                             {orders.length > 0 ? orders.slice(0, 5).map(order => (
-                                <div key={order.id} className="bg-white p-5 rounded-[2rem] border border-slate-100 shadow-sm text-left">
+                                <div key={order.id} className="bg-white p-5 rounded-[2rem] border border-slate-100 shadow-sm">
                                     <div className="flex justify-between items-start mb-2">
-                                        <span className="text-[9px] font-black text-slate-400 uppercase tracking-tighter">{order.id}</span>
+                                        <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">{order.id}</span>
                                         <span className={`text-[9px] font-black px-2 py-1 rounded-lg border uppercase ${
                                             order.status === 'Delivered' ? 'border-emerald-200 text-emerald-600 bg-emerald-50' : 'border-orange-200 text-orange-600 bg-orange-50'
                                         }`}>
@@ -245,8 +251,8 @@ export default function OwnerDashboard() {
                                     </div>
                                 </div>
                             )) : (
-                                <div className="bg-slate-100 border-2 border-dashed border-slate-200 rounded-[2.5rem] py-20 text-center">
-                                    <p className="text-slate-400 font-bold text-sm">No sales yet.</p>
+                                <div className="bg-white border-2 border-dashed border-slate-100 rounded-[2.5rem] py-20 text-center">
+                                    <p className="text-slate-400 font-bold text-sm">No activity recorded.</p>
                                 </div>
                             )}
                         </div>

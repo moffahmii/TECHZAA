@@ -1,21 +1,30 @@
 import React, { useState } from 'react';
 import { smartphones } from '../assets/smartphones';
 import { laptops } from '../assets/laptops';
-import { Sparkles, Camera, Gamepad2, Briefcase, Rocket, ChevronRight, RefreshCw } from 'lucide-react';
+import { Sparkles, Camera, Gamepad2, Briefcase, Rocket, RefreshCw } from 'lucide-react';
 
+/**
+ * ProductFinder Component: A multi-step quiz that recommends 
+ * products based on category, user goals, and budget.
+ */
 export default function ProductFinder() {
     const [step, setStep] = useState(1);
     const [preferences, setPreferences] = useState({ category: '', goal: '', budget: '' });
     const [recommendations, setRecommendations] = useState([]);
 
+    // Merge all available data sources
     const allProducts = [...smartphones, ...laptops];
 
+    /**
+     * Logic to filter and sort products based on selected preferences
+     * @param {Object} finalPrefs - The accumulated user choices
+     */
     const handleRecommendation = (finalPrefs) => {
         let results = allProducts.filter(p => {
-            // 1. فلتـرة حسب النوع (لابتوب ولا موبايل)
+            // 1. Filter by Category
             if (finalPrefs.category !== 'both' && p.category !== finalPrefs.category) return false;
 
-            // 2. فلتـرة حسب الميزانية
+            // 2. Filter by Budget Ranges
             if (finalPrefs.budget === 'budget' && p.price > 600) return false;
             if (finalPrefs.budget === 'mid' && (p.price < 600 || p.price > 1200)) return false;
             if (finalPrefs.budget === 'premium' && p.price < 1200) return false;
@@ -23,22 +32,25 @@ export default function ProductFinder() {
             return true;
         });
 
-        // 3. فلتـرة حسب الهدف (الذكاء هنا)
+        // 3. Smart Filtering based on User Goal
         if (finalPrefs.goal === 'photography') {
-            results = results.sort((a, b) => b.rating - a.rating); // الأعلى تقييماً (كاميرا أحسن)
+            // Sort by highest rating for best camera experience
+            results = results.sort((a, b) => b.rating - a.rating);
         } else if (finalPrefs.goal === 'gaming') {
+            // Filter for high performance specs (RAM)
             results = results.filter(p => p.specs.ram.includes('16GB') || p.specs.ram.includes('12GB'));
         }
 
-        setRecommendations(results.slice(0, 3)); // عرض أفضل 3 نتائج
+        // Show top 3 matching results
+        setRecommendations(results.slice(0, 3));
         setStep(4);
     };
 
     return (
         <div className="max-w-4xl mx-auto p-6 min-h-[500px] flex flex-col justify-center">
-            <div className="bg-green-80 rounded-[3rem] shadow-2xl border border-slate-100 p-8 md:p-12 relative overflow-hidden">
+            <div className="bg-white rounded-[3rem] shadow-2xl border border-slate-100 p-8 md:p-12 relative overflow-hidden">
 
-                {/* Step 1: Category */}
+                {/* Step 1: Category Selection */}
                 {step === 1 && (
                     <div className="animate-in fade-in slide-in-from-right-5">
                         <h2 className="text-3xl font-black text-slate-900 mb-8">What are you looking for?</h2>
@@ -56,6 +68,7 @@ export default function ProductFinder() {
                     </div>
                 )}
 
+                {/* Step 2: Goal/Priority Selection */}
                 {step === 2 && (
                     <div className="animate-in fade-in slide-in-from-right-5">
                         <h2 className="text-3xl font-black text-slate-900 mb-8">What's your main priority?</h2>
@@ -79,6 +92,7 @@ export default function ProductFinder() {
                     </div>
                 )}
 
+                {/* Step 3: Budget Range Selection */}
                 {step === 3 && (
                     <div className="animate-in fade-in slide-in-from-right-5">
                         <h2 className="text-3xl font-black text-slate-900 mb-8">Choose your budget range</h2>
@@ -100,6 +114,7 @@ export default function ProductFinder() {
                     </div>
                 )}
 
+                {/* Step 4: Final Recommendations Result */}
                 {step === 4 && (
                     <div className="animate-in zoom-in-95 duration-500 text-center">
                         <div className="inline-flex p-3 bg-blue-100 text-blue-600 rounded-full mb-4">
@@ -110,7 +125,7 @@ export default function ProductFinder() {
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                             {recommendations.map(p => (
-                                <div key={p.id} className="p-4 rounded-[2rem] border border-blue-100 bg-blue-50/50">
+                                <div key={p.id} className="p-4 rounded-[2rem] border border-blue-100 bg-blue-50/50 hover:shadow-lg transition-shadow">
                                     <img src={p.thumbnail} alt={p.title} className="h-32 mx-auto object-contain mb-4 mix-blend-multiply" />
                                     <h4 className="font-bold text-slate-900 text-sm">{p.title}</h4>
                                     <p className="text-blue-600 font-black mt-1">${p.price}</p>
@@ -118,6 +133,7 @@ export default function ProductFinder() {
                             ))}
                         </div>
 
+                        {/* Reset Quiz */}
                         <button
                             onClick={() => setStep(1)}
                             className="flex items-center gap-2 mx-auto text-slate-400 hover:text-blue-600 font-bold transition"

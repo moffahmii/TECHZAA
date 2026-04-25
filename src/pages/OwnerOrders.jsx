@@ -2,25 +2,36 @@ import React, { useContext } from 'react';
 import { AppContext } from '../context/AppContext';
 import { Package, Clock, CheckCircle, Truck } from 'lucide-react';
 
+/**
+ * Orders Component: Displays a list of orders.
+ * Filters orders based on user role (Admin sees all, Users see only their own).
+ */
 export default function Orders() {
     const { orders, user, updateOrderStatus } = useContext(AppContext);
 
-    // لو المستخدم أدمن يشوف كل الأوردرات، لو مستخدم عادي يشوف أوردراته هو بس
+    /**
+     * Filter orders based on user permissions.
+     * Admin sees the full list, while standard users see their specific history.
+     */
     const displayOrders = user?.role === 'admin'
         ? orders
-        : orders.filter(o => o.userName === user?.name); // تقدر تغيرها لـ email لو بتسجل الإيميل في الأوردر
+        : orders.filter(o => o.userName === user?.name || o.userId === user?.email);
 
-    // دالة لتلوين بادج الحالة
+    /**
+     * Helper to determine badge color based on order status.
+     */
     const getStatusStyle = (status) => {
         switch (status) {
             case 'Shipped': return 'bg-blue-50 text-blue-600';
             case 'Delivered': return 'bg-emerald-50 text-emerald-600';
             case 'Cancelled': return 'bg-red-50 text-red-600';
-            default: return 'bg-orange-50 text-orange-600'; // Processing
+            default: return 'bg-orange-50 text-orange-600'; // Default: Processing
         }
     };
 
-    // دالة لأيقونة الحالة
+    /**
+     * Helper to determine which icon to show for order status.
+     */
     const getStatusIcon = (status) => {
         switch (status) {
             case 'Shipped': return <Truck size={14} />;
@@ -29,6 +40,7 @@ export default function Orders() {
         }
     };
 
+    // Protection gate: Only logged-in users can view this page.
     if (!user) return (
         <div className="min-h-[70vh] flex items-center justify-center">
             <h2 className="text-xl font-bold text-slate-400">Please login to view orders.</h2>
@@ -39,6 +51,7 @@ export default function Orders() {
         <div className="min-h-screen bg-slate-50 p-6 md:p-10 font-sans text-left">
             <div className="max-w-5xl mx-auto space-y-8">
 
+                {/* Page Title */}
                 <h1 className="text-4xl font-black text-slate-900 flex items-center gap-4">
                     <Package className="text-blue-600" size={36} />
                     {user?.role === 'admin' ? 'Manage All Orders' : 'My Orders'}
@@ -48,6 +61,7 @@ export default function Orders() {
                     {displayOrders.length > 0 ? displayOrders.map(order => (
                         <div key={order.id} className="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm transition-all hover:shadow-md">
 
+                            {/* Order Summary Header */}
                             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-6 border-b border-slate-50">
                                 <div>
                                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Order ID</p>
@@ -56,7 +70,7 @@ export default function Orders() {
                                 </div>
 
                                 <div className="flex items-center gap-4">
-                                    {/* لو اليوزر أدمن يظهرله Dropdown، لو يوزر عادي يظهرله بادج فقط */}
+                                    {/* Admin View: Interactive Status Control | User View: Static Badge */}
                                     {user?.role === 'admin' ? (
                                         <select
                                             value={order.status || 'Processing'}
@@ -75,13 +89,13 @@ export default function Orders() {
                                     )}
 
                                     <div className="text-right">
-                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total</p>
+                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Paid</p>
                                         <p className="text-2xl font-black text-blue-600">${order.total?.toLocaleString()}</p>
                                     </div>
                                 </div>
                             </div>
 
-                            {/* عرض منتجات الأوردر */}
+                            {/* List of Ordered Products */}
                             <div className="space-y-3">
                                 {order.items?.map((item, idx) => (
                                     <div key={idx} className="flex items-center justify-between bg-slate-50 p-4 rounded-2xl">
@@ -89,7 +103,7 @@ export default function Orders() {
                                             <img src={item.thumbnail} alt={item.title} className="w-10 h-10 object-contain mix-blend-multiply" />
                                             <div>
                                                 <p className="font-bold text-sm text-slate-800">{item.title}</p>
-                                                <p className="text-[10px] font-black text-slate-400 uppercase">Qty: {item.qty}</p>
+                                                <p className="text-[10px] font-black text-slate-400 uppercase">Quantity: {item.qty}</p>
                                             </div>
                                         </div>
                                         <p className="font-bold text-slate-900">${(item.price * item.qty).toLocaleString()}</p>
@@ -99,6 +113,7 @@ export default function Orders() {
 
                         </div>
                     )) : (
+                        /* Empty State Display */
                         <div className="bg-white border-2 border-dashed border-slate-200 rounded-[2rem] py-20 text-center">
                             <Package size={48} className="mx-auto mb-4 text-slate-300" />
                             <p className="text-slate-400 font-bold text-lg">No orders found.</p>

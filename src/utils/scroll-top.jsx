@@ -5,7 +5,6 @@ export default function ScrollToTop() {
     const { pathname } = useLocation();
 
     useEffect(() => {
-        // هذه السطر سيعيد الصفحة للأعلى فور تغير المسار (URL)
         window.scrollTo(0, 0);
     }, [pathname]);
 

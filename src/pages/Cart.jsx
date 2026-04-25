@@ -4,13 +4,19 @@ import { Trash2, Plus, Minus, ShoppingBag, ArrowRight } from "lucide-react";
 import toast from "react-hot-toast";
 import { AppContext } from "../context/AppContext";
 
+/**
+ * Cart Component: Manages the shopping cart view, allows quantity adjustments,
+ * item removal, and processes the checkout via AppContext.
+ */
 export default function Cart() {
-    // 1. جلب دالة checkout الموحدة من الـ Context
     const { cartItems, updateQty, removeFromCart, clearCart, user, checkout } = useContext(AppContext);
     const [paymentMethod, setPaymentMethod] = useState("cod");
     const navigate = useNavigate();
 
-    // حساب المجموع الكلي (مع مراعاة الخصومات إن وجدت)
+    /**
+     * Calculate Subtotal: Accounts for individual item pricing, 
+     * active discounts, and quantities.
+     */
     const subtotal = cartItems.reduce((sum, item) => {
         const price = item.discountPercentage > 0 
             ? item.price - (item.price * (item.discountPercentage / 100)) 
@@ -18,6 +24,10 @@ export default function Cart() {
         return sum + price * item.qty;
     }, 0);
 
+    /**
+     * Handles the checkout process:
+     * Validates user authentication and cart status before finalizing order.
+     */
     const handleCheckout = () => {
         if (!user) {
             toast.error("Please login first to complete your order");
@@ -30,18 +40,18 @@ export default function Cart() {
             return;
         }
 
-        // 2. تنفيذ الأوردر من خلال الـ Context
-        // نمرر الـ paymentMethod للدالة عشان تتسجل في بيانات الأوردر
+        // Execute order processing through Context
         const success = checkout(paymentMethod.toUpperCase());
 
         if (success) {
             toast.success("Order placed successfully 🎉");
-            navigate("/orders"); // التوجه لصفحة الأوردرات
+            navigate("/orders");
         } else {
             toast.error("Something went wrong, please try again.");
         }
     };
 
+    // Empty State UI
     if (cartItems.length === 0) {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50">
@@ -63,7 +73,8 @@ export default function Cart() {
                 <h1 className="text-4xl font-black mb-10 text-slate-900">Shopping Cart</h1>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    {/* قائمة المنتجات */}
+                    
+                    {/* Products List Section */}
                     <div className="lg:col-span-2 space-y-4">
                         {cartItems.map((item) => {
                              const hasDiscount = item.discountPercentage > 0;
@@ -88,7 +99,7 @@ export default function Cart() {
                                         </div>
                                     </div>
 
-                                    {/* التحكم في الكمية */}
+                                    {/* Quantity Controls */}
                                     <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-xl">
                                         <button
                                             onClick={() => updateQty(item.id, item.qty - 1)}
@@ -105,6 +116,7 @@ export default function Cart() {
                                         </button>
                                     </div>
 
+                                    {/* Remove Item Button */}
                                     <button
                                         onClick={() => removeFromCart(item.id)}
                                         className="text-slate-400 hover:text-red-500 transition-colors"
@@ -118,11 +130,11 @@ export default function Cart() {
                             onClick={clearCart}
                             className="text-red-500 text-sm font-medium mt-4 hover:underline"
                         >
-                            Clear Cart
+                            Clear All Items
                         </button>
                     </div>
 
-                    {/* ملخص الطلب */}
+                    {/* Order Summary & Payment Section */}
                     <div className="bg-white p-8 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 h-fit">
                         <h2 className="text-xl font-bold mb-6">Order Summary</h2>
 
@@ -139,6 +151,7 @@ export default function Cart() {
 
                         <hr className="mb-6 border-slate-100" />
 
+                        {/* Payment Method Selection */}
                         <div className="mb-6 text-left">
                             <h3 className="font-bold mb-3 text-slate-900">Payment Method</h3>
                             <div className="space-y-2">
